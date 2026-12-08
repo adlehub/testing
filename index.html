@@ -8,24 +8,115 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&display=swap" rel="stylesheet">
   <style>
+    /* ===== PAGE LAYOUT ===== */
     body {
       margin: 0;
       min-height: 100vh;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
+      gap: 2rem;
       background: #111;
       color: #fff;
+      font-family: system-ui, sans-serif;
     }
+
+    /* ===== LOGO ===== */
     h1 {
       font-family: 'UnifrakturMaguntia', serif;
       font-size: clamp(3rem, 15vw, 9rem);
       font-weight: normal;
       margin: 0;
     }
+
+    /* ===== LOGIN FORM ===== */
+    .login {
+      width: min(90vw, 320px);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .login input {
+      padding: 0.8rem;
+      font-size: 16px;
+      border: 1px solid #444;
+      border-radius: 6px;
+      background: #1c1c1c;
+      color: #fff;
+    }
+    .login button {
+      padding: 0.8rem;
+      font-size: 16px;
+      border: none;
+      border-radius: 6px;
+      background: #fff;
+      color: #111;
+      cursor: pointer;
+    }
+    .links {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+      font-size: 0.9rem;
+    }
+    .links a { color: #aaa; }
+    #message {
+      min-height: 1.2rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: #aaa;
+    }
   </style>
 </head>
 <body>
-  <h1>Soultakers</h1>
+
+  <!-- LOGO: replace this h1 with your logo image or SVG later -->
+  <h1 id="logo">Soultakers</h1>
+
+  <!-- LOGIN FORM -->
+  <form class="login" id="login-form">
+    <input type="text" id="username" name="username"
+           placeholder="Username" autocomplete="username" aria-label="Username">
+    <input type="password" id="password" name="password"
+           placeholder="Password" autocomplete="current-password" aria-label="Password">
+    <button type="submit" id="login-button">Log in</button>
+    <div id="message" role="status"></div>
+
+    <div class="links">
+      <!-- LATER: point these to real pages, e.g. href="signup.html" -->
+      <a href="#" id="create-account">Create account</a>
+      <a href="#" id="forgot-link">Forgot username or password?</a>
+    </div>
+  </form>
+
+  <script>
+    // ===== LOGIN LOGIC =====
+    // Visual mockup only. Later, replace the body of handleLogin with the
+    // real call to your login service (Firebase, Supabase, etc.).
+    function handleLogin(username, password) {
+      document.getElementById('message').textContent =
+        'Login isn\'t active yet. This is a preview.';
+    }
+
+    document.getElementById('login-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      handleLogin(
+        document.getElementById('username').value,
+        document.getElementById('password').value
+      );
+    });
+
+    // LATER: handle "Create account" and "Forgot" clicks here
+    document.getElementById('create-account').addEventListener('click', function (e) {
+      e.preventDefault();
+    });
+    document.getElementById('forgot-link').addEventListener('click', function (e) {
+      e.preventDefault();
+    });
+  </script>
+
 </body>
 </html>
