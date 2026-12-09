@@ -4,27 +4,99 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Soultakers</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&display=swap" rel="stylesheet">
   <style>
-      @font-face {
-        font-family: 'Grave Shade';
-        src: url('Grave%20Shade.ttf') format('truetype');
-        font-display: swap;
-      }
+    @font-face {
+      font-family: 'Grave Shade';
+      src: url('Grave%20Shade.ttf') format('truetype');
+      font-display: swap;
+    }
+
     /* ===== PAGE LAYOUT ===== */
     body {
       margin: 0;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 2rem;
       background: #111;
       color: #fff;
       font-family: system-ui, sans-serif;
+    }
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+      padding: 1rem;
+    }
+
+    /* ===== NAVIGATION ===== */
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      padding: 0.75rem 1.5rem;
+      border-bottom: 1px solid #333;
+      position: relative;
+    }
+    .nav-brand img {
+      display: block;
+      transition: opacity 0.2s;
+    }
+    .nav-brand:hover img { opacity: 0.7; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      flex: 1;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .nav-links a {
+      color: #aaa;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .nav-links a:hover { color: #fff; }
+    .nav-cta { margin-left: auto; }
+    .nav-links a.cta-button {
+      display: inline-block;
+      padding: 0.6rem 1.2rem;
+      border-radius: 6px;
+      background: #fff;
+      color: #111;
+    }
+    .nav-links a.cta-button:hover { opacity: 0.85; }
+    #menu-button {
+      display: none;
+      margin-left: auto;
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 1.8rem;
+      cursor: pointer;
+    }
+
+    /* Phones: links collapse behind the menu button */
+    @media (max-width: 600px) {
+      #menu-button { display: block; }
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: #111;
+        padding: 1rem 1.5rem;
+        border-bottom: 1px solid #333;
+      }
+      .nav-links.open { display: flex; }
+      .nav-cta { margin-left: 0; }
     }
 
     /* ===== LOGO ===== */
@@ -78,26 +150,49 @@
 </head>
 <body>
 
-  <!-- LOGO: replace this h1 with your logo image or SVG later -->
-  <h1 id="logo">Soultakers</h1>
+  <!-- NAVIGATION: edit the names and links here -->
+  <nav>
+    <a href="./" class="nav-brand" title="Home">
+      <img src="stlogo.png" alt="Soultakers home" width="40" height="40">
+    </a>
+    <button id="menu-button" aria-label="Menu">&#9776;</button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#">About</a></li>
+      <li><a href="mailto:adle@soultakers.com">Contact</a></li>
+      <li class="nav-cta">
+        <!-- LATER: point to your real sign-up page, e.g. href="signup.html" -->
+        <a href="#" id="nav-create-account" class="cta-button">Create account</a>
+      </li>
+    </ul>
+  </nav>
 
-  <!-- LOGIN FORM -->
-  <form class="login" id="login-form">
-    <input type="text" id="username" name="username"
-           placeholder="Username" autocomplete="username" aria-label="Username">
-    <input type="password" id="password" name="password"
-           placeholder="Password" autocomplete="current-password" aria-label="Password">
-    <button type="submit" id="login-button">Log in</button>
-    <div id="message" role="status"></div>
+  <main>
+    <!-- LOGO: replace this h1 with your logo image or SVG later -->
+    <h1 id="logo">Soultakers</h1>
 
-    <div class="links">
-      <!-- LATER: point these to real pages, e.g. href="signup.html" -->
-      <a href="#" id="create-account">Create account</a>
-      <a href="#" id="forgot-link">Forgot username or password?</a>
-    </div>
-  </form>
+    <!-- LOGIN FORM -->
+    <form class="login" id="login-form">
+      <input type="text" id="username" name="username"
+             placeholder="Username" autocomplete="username" aria-label="Username">
+      <input type="password" id="password" name="password"
+             placeholder="Password" autocomplete="current-password" aria-label="Password">
+      <button type="submit" id="login-button">Log in</button>
+      <div id="message" role="status"></div>
+
+      <div class="links">
+        <!-- LATER: point these to real pages, e.g. href="signup.html" -->
+        <a href="#" id="create-account">Create account</a>
+        <a href="#" id="forgot-link">Forgot username or password?</a>
+      </div>
+    </form>
+  </main>
 
   <script>
+    // ===== MENU BUTTON (phones) =====
+    document.getElementById('menu-button').addEventListener('click', function () {
+      document.getElementById('nav-links').classList.toggle('open');
+    });
+
     // ===== LOGIN LOGIC =====
     // Visual mockup only. Later, replace the body of handleLogin with the
     // real call to your login service (Firebase, Supabase, etc.).
@@ -114,12 +209,11 @@
       );
     });
 
-    // LATER: handle "Create account" and "Forgot" clicks here
-    document.getElementById('create-account').addEventListener('click', function (e) {
-      e.preventDefault();
-    });
-    document.getElementById('forgot-link').addEventListener('click', function (e) {
-      e.preventDefault();
+    // LATER: remove these preventDefault handlers once the links go to real pages
+    ['nav-create-account', 'create-account', 'forgot-link'].forEach(function (id) {
+      document.getElementById(id).addEventListener('click', function (e) {
+        e.preventDefault();
+      });
     });
   </script>
 
