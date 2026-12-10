@@ -60,7 +60,12 @@
       font-weight: bold;
     }
     .nav-links a:hover { color: #fff; }
-    .nav-cta { margin-left: auto; }
+    .nav-cta { 
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+     }
     .nav-links a.cta-button {
       display: inline-block;
       padding: 0.6rem 1.2rem;
@@ -96,7 +101,12 @@
         border-bottom: 1px solid #333;
       }
       .nav-links.open { display: flex; }
-      .nav-cta { margin-left: 0; }
+      .nav-cta { 
+        margin-left: 0;
+        flex-direction: column;
+        align-items: flex-start; 
+        gap: 1rem;
+      }
     }
 
     /* ===== LOGO ===== */
@@ -160,7 +170,7 @@
       <li><a href="#">About</a></li>
       <li><a href="contact.html">Contact</a></li>
       <li class="nav-cta">
-        <!-- LATER: point to your real sign-up page, e.g. href="signup.html" -->
+        <a href="#login-form" id="nav-sign-in">Sign in</a>
         <a href="#" id="nav-create-account" class="cta-button">Create account</a>
       </li>
     </ul>
