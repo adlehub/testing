@@ -220,7 +220,7 @@
     });
 
     // LATER: remove these preventDefault handlers once the links go to real pages
-    ['nav-create-account', 'create-account', 'forgot-link'].forEach(function (id) {
+    ['forgot-link'].forEach(function (id) {
       document.getElementById(id).addEventListener('click', function (e) {
         e.preventDefault();
       });
