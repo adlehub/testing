@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
 @font-face {
   font-family: 'Grave Shade';
   src: url('Grave%20Shade.ttf') format('truetype');
@@ -10,7 +11,7 @@ body {
   flex-direction: column;
   background: #111;
   color: #fff;
-  font-family: system-ui, sans-serif;
+  font-family: 'Inter', system-ui, sans-serif;
 }
 nav {
   display: flex;
