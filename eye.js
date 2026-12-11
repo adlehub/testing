@@ -3,16 +3,23 @@ var EYE_OFF = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" strok
 
 document.querySelectorAll('input[type="password"]').forEach(function (input) {
   var wrap = document.createElement('div');
-  wrap.className = 'pw-wrap';
+  wrap.style.cssText = 'position:relative;display:block;width:100%;';
   input.parentNode.insertBefore(wrap, input);
   wrap.appendChild(input);
 
+  input.style.width = '100%';
+  input.style.boxSizing = 'border-box';
+  input.style.paddingRight = '48px';
+
   var button = document.createElement('button');
   button.type = 'button';
-  button.className = 'pw-toggle';
+  button.style.cssText = 'position:absolute;top:50%;right:14px;transform:translateY(-50%);display:flex;align-items:center;justify-content:center;width:auto;height:auto;margin:0;padding:0;background:transparent;border:0;border-radius:0;box-shadow:none;color:#aaa;line-height:0;cursor:pointer;-webkit-appearance:none;appearance:none;';
   button.setAttribute('aria-label', 'Show password');
   button.innerHTML = EYE;
   wrap.appendChild(button);
+
+  button.addEventListener('mouseenter', function () { button.style.color = '#fff'; });
+  button.addEventListener('mouseleave', function () { button.style.color = '#aaa'; });
 
   button.addEventListener('click', function () {
     var show = input.type === 'password';
