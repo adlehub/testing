@@ -132,3 +132,22 @@ nav {
   cursor: pointer;
 }
 .pw-toggle:hover { color: #fff; }
+div.pw-wrap .pw-toggle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0.9rem;
+  transform: none;
+  margin: 0;
+  padding: 0 0.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+}
+div.pw-wrap .pw-toggle svg {
+  display: block;
+}
+div.pw-wrap input {
+  padding-right: 3.2rem;
+}
