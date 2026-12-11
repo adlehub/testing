@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About | Soultakers</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    main {
+      flex: 1;
+      width: min(92vw, 640px);
+      margin: 0 auto;
+      padding: 2rem 0 3rem;
+    }
+    h1 {
+      font-family: 'Grave Shade', serif;
+      font-size: clamp(2.5rem, 10vw, 4rem);
+      font-weight: normal;
+      margin: 0 0 1rem;
+      text-align: center;
+    }
+    h2 { margin: 2rem 0 0.75rem; }
+    p { line-height: 1.6; color: #ccc; }
+    .creator {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+    }
+    .photo {
+      width: 160px;
+      height: 160px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #1c1c1c;
+      border: 1px solid #444;
+      display: grid;
+      place-items: center;
+    }
+    @media (max-width: 600px) {
+      .creator { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="./" class="nav-brand" title="Home">
+      <img src="stlogo.png" alt="Soultakers home" width="40" height="40">
+    </a>
+    <button id="menu-button" aria-label="Menu">&#9776;</button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="about.html" class="active" data-text="About">About</a></li>
+      <li><a href="contact.html" data-text="Contact">Contact</a></li>
+      <li class="nav-cta">
+        <a href="./" data-text="Sign in">Sign in</a>
+        <a href="signup.html" class="cta-button">Create account</a>
+      </li>
+    </ul>
+  </nav>
+
+  <main>
+    <h1>About</h1>
+
+    <p>Soultakers is a game that is coming soon. Add a short description of what it is and what makes it different here.</p>
+
+    <h2>Meet the creator</h2>
+    <div class="creator">
+      <div class="photo" aria-label="Photo coming soon">
+        <svg width="80" height="80" viewBox="0 0 24 24" fill="none"
+             stroke="#666" stroke-width="1.5" aria-hidden="true">
+          <circle cx="12" cy="8" r="4"></circle>
+          <path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"></path>
+        </svg>
+      </div>
+      <p>Hi, I'm the person behind Soultakers. Add a few sentences here about who you are and why you're making this game.</p>
+    </div>
+
+    <h2>Where it's headed</h2>
+    <p>Soultakers will launch in your web browser first, with an app version planned for later.</p>
+  </main>
+
+  <script>
+    document.getElementById('menu-button').addEventListener('click', function () {
+      document.getElementById('nav-links').classList.toggle('open');
+    });
+  </script>
+</body>
+</html>
