@@ -75,10 +75,6 @@ nav {
   font-weight: 800;
   transition: background 0.2s;
 }
-.nav-links a.cta-button:hover {
-  background: #888;
-  color: #111;
-}
 #menu-button {
   display: none;
   margin-left: auto;
@@ -102,7 +98,7 @@ nav {
     background: #111;
     padding: 1rem 1.5rem;
     border-bottom: 1px solid #333;
-  }
+   }
   .nav-links.open { display: flex; }
   .nav-cta {
     margin-left: 0;
@@ -110,6 +106,18 @@ nav {
     align-items: flex-start;
     gap: 1rem;
   }
+.nav-links a.cta-button {
+  background: none;
+  padding: 0;
+  border-radius: 0;
+  color: #aaa;
+  font-weight: 600;
+}
+.nav-links a.cta-button:hover {
+  background: none;
+  color: #fff;
+  font-weight: 600;
+}
 }
 .pw-wrap {
   position: relative;
