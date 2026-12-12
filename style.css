@@ -118,6 +118,10 @@ nav {
   color: #fff;
   font-weight: 600;
 }
+.nav-links a.cta-button.active {
+  color: #fff;
+  font-weight: 800;
+}
 }
 .pw-wrap {
   position: relative;
