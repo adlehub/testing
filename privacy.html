@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy | Soultakers</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    main {
+      flex: 1;
+      width: min(92vw, 720px);
+      margin: 0 auto;
+      padding: 2rem 0 3rem;
+    }
+    h1 {
+      font-family: 'Grave Shade', serif;
+      font-size: clamp(2.5rem, 10vw, 4rem);
+      font-weight: normal;
+      margin: 0 0 0.5rem;
+      text-align: center;
+    }
+    h2 { margin: 2rem 0 0.5rem; font-size: 1.2rem; }
+    p, li { line-height: 1.6; color: #ccc; }
+    .updated { text-align: center; color: #777; margin: 0 0 2rem; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="./" class="nav-brand" title="Home">
+      <img src="stlogo.png" alt="Soultakers home" width="40" height="40">
+    </a>
+    <button id="menu-button" aria-label="Menu">&#9776;</button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="about.html" data-text="About">About</a></li>
+      <li><a href="contact.html" data-text="Contact">Contact</a></li>
+      <li class="nav-cta">
+        <a href="./" data-text="Sign in">Sign in</a>
+        <a href="signup.html" class="cta-button">Create account</a>
+      </li>
+    </ul>
+  </nav>
+
+  <main>
+    <h1>Privacy Policy</h1>
+    <p class="updated">Last updated: December 11, 2026</p>
+
+    <p>This policy explains what information Soultakers collects, why, and what you can do about it.</p>
+
+    <h2>1. What we collect</h2>
+    <ul>
+      <li><strong>Account details:</strong> your username, email address, and password. Your password is stored in scrambled (hashed) form, so we cannot read it.</li>
+      <li><strong>Technical details:</strong> your IP address and browser type when you create an account or send a message, plus the date and time.</li>
+      <li><strong>Messages:</strong> your name, email, and the message you send through the contact form.</li>
+    </ul>
+
+    <h2>2. Why we collect it</h2>
+    <ul>
+      <li>to create and run your account;</li>
+      <li>to reply to your messages and help you recover your account;</li>
+      <li>to prevent spam, fraud, cheating, and abuse;</li>
+      <li>to keep the Service secure.</li>
+    </ul>
+
+    <h2>3. Who we share it with</h2>
+    <p>We do not sell your personal information. [Confirm this is true for your plans.] We use outside services to run the site, including our web host [name of host], and hCaptcha, which checks that forms are filled in by people. These services may process your IP address and browser details under their own privacy policies.</p>
+
+    <h2>4. Cookies</h2>
+    <p>[Update when accounts go live.] We use cookies or similar storage only to keep you logged in and to run security checks.</p>
+
+    <h2>5. How long we keep it</h2>
+    <p>We keep your account information while your account is open. Messages and technical logs are kept for [how long, for example 12 months] and then deleted, unless the law or a security matter requires us to keep them longer.</p>
+
+    <h2>6. Security</h2>
+    <p>We take reasonable steps to protect your information, including hashing passwords and using secure connections. No system is completely secure, so we cannot guarantee absolute safety.</p>
+
+    <h2>7. Your choices</h2>
+    <p>You can ask to see, correct, or delete the information we hold about you. [Add any specific rights that apply where you operate.] Use the <a href="contact.html">contact page</a> to make a request.</p>
+
+    <h2>8. Children</h2>
+    <p>Soultakers is not for children under 13, and we do not knowingly collect their information. If you believe a child has signed up, contact us and we will delete the account.</p>
+
+    <h2>9. Changes</h2>
+    <p>We may update this policy from time to time. The date at the top shows the latest version.</p>
+
+    <h2>10. Contact</h2>
+    <p>Questions about privacy? Use the <a href="contact.html">contact page</a>.</p>
+  </main>
+
+  <footer>
+    <span>&copy; 2026 Soultakers</span>
+    <a href="terms.html">Terms of Service</a>
+    <a href="privacy.html">Privacy Policy</a>
+  </footer>
+
+  <script>
+    document.getElementById('menu-button').addEventListener('click', function () {
+      document.getElementById('nav-links').classList.toggle('open');
+    });
+  </script>
+</body>
+</html>
