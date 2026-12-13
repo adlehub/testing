@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Create account | Soultakers</title>
   <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="auth.js"></script>
   <script src="https://js.hcaptcha.com/1/api.js" async defer></script>
   <style>
     main {
@@ -84,7 +86,7 @@
   <main>
     <h1>Create account</h1>
 
-    <form id="signup-form" action="signup.php" method="POST">
+    <form id="signup-form">
       <input type="text" name="website" style="display:none" tabindex="-1" autocomplete="off">
 
       <input type="text" name="username" id="username" placeholder="Username"
@@ -139,14 +141,45 @@
     });
 
     document.getElementById('signup-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var form = this;
       var message = document.getElementById('form-message');
       if (document.getElementById('password').value !==
           document.getElementById('confirm_password').value) {
-        e.preventDefault();
         message.textContent = 'Passwords do not match.';
-      } else {
-        message.textContent = '';
+        return;
       }
+      // Hidden spam trap: real people never fill this in.
+      if (form.website.value) return;
+      if (!authIsConfigured()) {
+        message.textContent = 'Sign-up isn\'t active yet. This is a preview.';
+        return;
+      }
+
+      var options = {
+        data: { username: document.getElementById('username').value.trim() },
+        // Where the "confirm your email" link sends people back to.
+        emailRedirectTo: new URL('./', location.href).href
+      };
+      var captcha = form.querySelector('[name="h-captcha-response"]');
+      if (captcha && captcha.value) options.captchaToken = captcha.value;
+
+      message.style.color = '';
+      message.textContent = 'Creating your account…';
+      getAuthClient().auth.signUp({
+        email: document.getElementById('email').value.trim(),
+        password: document.getElementById('password').value,
+        options: options
+      }).then(function (result) {
+        if (window.hcaptcha) { try { hcaptcha.reset(); } catch (err) {} }
+        if (result.error) {
+          message.textContent = friendlyAuthError(result.error);
+        } else {
+          form.reset();
+          message.style.color = '#8c8';
+          message.textContent = 'Almost done! Check your email and tap the link to confirm your account.';
+        }
+      });
     });
   </script>
 </body>
