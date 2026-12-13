@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Soultakers</title>
   <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="auth.js"></script>
   <style>
     main {
       flex: 1;
@@ -53,6 +55,31 @@
       font-size: 0.9rem;
     }
     .links a { color: #aaa; }
+    .login .remember {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+      color: #ccc;
+    }
+    .login .remember input { padding: 0; margin: 0; width: auto; }
+    #logged-in {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+      color: #ccc;
+    }
+    #logged-in[hidden], .login[hidden] { display: none; }
+    #logout-button {
+      padding: 0.8rem 1.5rem;
+      font-size: 16px;
+      border: none;
+      border-radius: 6px;
+      background: #fff;
+      color: #111;
+      cursor: pointer;
+    }
     #message {
       min-height: 1.2rem;
       text-align: center;
@@ -81,10 +108,14 @@
     <h1>Soultakers</h1>
 
     <form class="login" id="login-form">
-      <input type="text" id="username" name="username"
-             placeholder="Username" autocomplete="username" aria-label="Username">
+      <input type="email" id="email" name="email" required
+             placeholder="Email" autocomplete="email" aria-label="Email">
       <input type="password" id="password" name="password"
-             placeholder="Password" autocomplete="current-password" aria-label="Password">
+             placeholder="Password" autocomplete="current-password" aria-label="Password" required>
+      <label class="remember">
+        <input type="checkbox" id="remember" checked>
+        <span>Keep me logged in</span>
+      </label>
       <button type="submit" id="login-button">Log in</button>
       <div id="message" role="status"></div>
       <div class="links">
@@ -92,6 +123,11 @@
         <a href="#" id="forgot-link">Forgot username or password?</a>
       </div>
     </form>
+
+    <div id="logged-in" hidden>
+      <p>You're logged in as <strong id="user-name"></strong>.</p>
+      <button type="button" id="logout-button">Log out</button>
+    </div>
   </main>
 
   <footer>
@@ -105,17 +141,54 @@
       document.getElementById('nav-links').classList.toggle('open');
     });
 
-    function handleLogin(username, password) {
-      document.getElementById('message').textContent =
-        'Login isn\'t active yet. This is a preview.';
+    var loginForm = document.getElementById('login-form');
+    var loggedIn = document.getElementById('logged-in');
+    var message = document.getElementById('message');
+    var auth = getAuthClient();
+
+    function showUser(user) {
+      if (user) {
+        document.getElementById('user-name').textContent =
+          (user.user_metadata && user.user_metadata.username) || user.email;
+        loginForm.hidden = true;
+        loggedIn.hidden = false;
+      } else {
+        loginForm.hidden = false;
+        loggedIn.hidden = true;
+      }
     }
 
-    document.getElementById('login-form').addEventListener('submit', function (e) {
+    if (auth) {
+      auth.auth.getSession().then(function (result) {
+        showUser(result.data.session && result.data.session.user);
+      });
+    }
+
+    loginForm.addEventListener('submit', function (e) {
       e.preventDefault();
-      handleLogin(
-        document.getElementById('username').value,
-        document.getElementById('password').value
-      );
+      if (!authIsConfigured()) {
+        message.textContent = 'Login isn\'t active yet. This is a preview.';
+        return;
+      }
+      setRemember(document.getElementById('remember').checked);
+      auth = getAuthClient();
+      message.textContent = 'Logging in…';
+      auth.auth.signInWithPassword({
+        email: document.getElementById('email').value.trim(),
+        password: document.getElementById('password').value
+      }).then(function (result) {
+        if (result.error) {
+          message.textContent = friendlyAuthError(result.error);
+        } else {
+          message.textContent = '';
+          loginForm.reset();
+          showUser(result.data.user);
+        }
+      });
+    });
+
+    document.getElementById('logout-button').addEventListener('click', function () {
+      auth.auth.signOut().then(function () { showUser(null); });
     });
 
     ['forgot-link'].forEach(function (id) {
