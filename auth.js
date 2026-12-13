@@ -2,8 +2,8 @@
 // Paste your project's details from Supabase: Project Settings > API.
 // Use the "Project URL" and the "anon" / "publishable" key ONLY.
 // Never put the "service_role" or "secret" key here: anyone can read this file.
-var SUPABASE_URL = 'PASTE_PROJECT_URL_HERE';
-var SUPABASE_KEY = 'PASTE_ANON_KEY_HERE';
+var SUPABASE_URL = 'https://nvdsqmbqhplkmiiujlfo.supabase.co';
+var SUPABASE_KEY = 'sb_publishable_AfbR5bkpWrxYZBp-p717tw_QOaNjYRt';
 
 // "Keep me logged in" ticked: the login is saved in the browser (localStorage)
 // and lasts until the person logs out. Not ticked: it's saved only for this
