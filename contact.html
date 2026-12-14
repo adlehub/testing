@@ -6,6 +6,8 @@
   <title>Contact | Soultakers</title>
   <link rel="stylesheet" href="style.css">
   <script src="https://js.hcaptcha.com/1/api.js" async defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="auth.js"></script>
   <style>
     main {
       flex: 1;
@@ -53,6 +55,21 @@
     }
     #submit-button { border: none; background: #fff; color: #111; }
     #clear-button { border: 1px solid #444; background: none; color: #fff; }
+    form[hidden], [hidden] { display: none !important; }
+    input[readonly] { color: #aaa; background: #161616; }
+    #form-message {
+      min-height: 1.2rem;
+      text-align: center;
+      font-size: 0.9rem;
+      color: #e88;
+    }
+    .login-note {
+      width: min(92vw, 480px);
+      text-align: center;
+      color: #ccc;
+      line-height: 1.6;
+    }
+    .login-note a { color: #fff; }
     .privacy {
       font-size: 0.8rem;
       color: #777;
@@ -81,17 +98,26 @@
     <h1>Contact us</h1>
     <p class="intro">Questions, feedback, or bug reports? Send us a message.</p>
 
-    <form action="send.php" method="POST">
+    <!-- Shown to visitors who aren't logged in. -->
+    <p class="login-note" id="login-note" hidden>
+      Please <a href="./">log in</a> to send us a message, so we know it's really you.
+      No account yet? <a href="signup.html">Create one</a>.
+    </p>
+
+    <form id="contact-form" hidden>
       <input type="text" name="website" style="display:none" tabindex="-1" autocomplete="off">
 
-      <div class="row">
+      <!-- Logged-in players: filled in from their account and can't be changed. -->
+      <input type="text" id="account-username" readonly aria-label="Your username" hidden>
+
+      <div class="row" id="name-row">
         <input type="text" name="first_name" placeholder="First name"
                required aria-label="First name" autocomplete="given-name">
         <input type="text" name="last_name" placeholder="Last name"
                required aria-label="Last name" autocomplete="family-name">
       </div>
 
-      <input type="email" name="email" placeholder="Your email (so we can reply)"
+      <input type="email" name="email" id="contact-email" placeholder="Your email (so we can reply)"
              required aria-label="Your email" autocomplete="email">
 
       <input type="text" name="subject" placeholder="Subject"
@@ -100,7 +126,9 @@
       <textarea name="message" placeholder="Message"
                 required aria-label="Message"></textarea>
 
-      <div class="h-captcha" data-sitekey="YOUR_SITE_KEY"></div>
+      <div class="h-captcha" id="captcha" data-sitekey="YOUR_SITE_KEY" hidden></div>
+
+      <div id="form-message" role="status"></div>
 
       <div class="buttons">
         <button type="reset" id="clear-button">Clear</button>
@@ -108,8 +136,8 @@
       </div>
 
       <p class="privacy">
-        When you send a message, we record your IP address and browser
-        type to help prevent spam and abuse.
+        Your message is linked to your account, so we know it's really from you.
+        We'll reply to the email address on your account.
       </p>
     </form>
   </main>
@@ -123,6 +151,67 @@
   <script>
     document.getElementById('menu-button').addEventListener('click', function () {
       document.getElementById('nav-links').classList.toggle('open');
+    });
+
+    var form = document.getElementById('contact-form');
+    var message = document.getElementById('form-message');
+    var auth = getAuthClient();
+
+    function showLoggedOut() {
+      document.getElementById('login-note').hidden = false;
+    }
+
+    function showLoggedIn(user) {
+      var username = document.getElementById('account-username');
+      username.value = (user.user_metadata && user.user_metadata.username) || '';
+      username.hidden = !username.value;
+      // Name boxes aren't needed: the account says who they are.
+      document.getElementById('name-row').hidden = true;
+      form.first_name.required = false;
+      form.last_name.required = false;
+      var email = document.getElementById('contact-email');
+      email.value = user.email;
+      email.readOnly = true;
+      form.hidden = false;
+    }
+
+    if (!auth) {
+      showLoggedOut();
+    } else {
+      auth.auth.getSession().then(function (result) {
+        var user = result.data.session && result.data.session.user;
+        if (user) showLoggedIn(user); else showLoggedOut();
+      });
+    }
+
+    // "Clear" empties the message, not the account details.
+    form.addEventListener('reset', function (e) {
+      e.preventDefault();
+      form.subject.value = '';
+      form.message.value = '';
+      message.textContent = '';
+    });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (form.website.value) return; // Hidden spam trap.
+      message.style.color = '';
+      message.textContent = 'Sending…';
+      // Only the subject and message are sent. Supabase adds who it's
+      // from, using the login, so it can't be faked.
+      auth.from('contact_messages').insert({
+        subject: form.subject.value.trim(),
+        message: form.message.value.trim()
+      }).then(function (result) {
+        if (result.error) {
+          message.textContent = 'Sorry, your message could not be sent. Please try again.';
+        } else {
+          form.subject.value = '';
+          form.message.value = '';
+          message.style.color = '#8c8';
+          message.textContent = 'Thanks! Your message has been sent.';
+        }
+      });
     });
   </script>
 </body>
