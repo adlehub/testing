@@ -36,6 +36,7 @@ function friendlyAuthError(error) {
   if (/invalid login credentials/i.test(text)) return 'Wrong email or password.';
   if (/email not confirmed/i.test(text)) return 'Please confirm your email first. Check your inbox.';
   if (/already registered/i.test(text)) return 'An account with that email already exists.';
+  if (/database error saving new user/i.test(text)) return 'That username is taken or not allowed. Please pick another.';
   if (/captcha/i.test(text)) return 'Please complete the "I am human" check.';
   if (/rate limit|too many/i.test(text)) return 'Too many tries. Please wait a minute and try again.';
   return 'Something went wrong. Please try again.';

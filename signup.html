@@ -166,20 +166,32 @@
 
       message.style.color = '';
       message.textContent = 'Creating your account…';
-      getAuthClient().auth.signUp({
-        email: document.getElementById('email').value.trim(),
-        password: document.getElementById('password').value,
-        options: options
-      }).then(function (result) {
-        if (window.hcaptcha) { try { hcaptcha.reset(); } catch (err) {} }
-        if (result.error) {
-          message.textContent = friendlyAuthError(result.error);
-        } else {
-          form.reset();
-          message.style.color = '#8c8';
-          message.textContent = 'Almost done! Check your email and tap the link to confirm your account.';
+      var client = getAuthClient();
+      // Check the username first, so we can say if it's taken.
+      client.rpc('username_available', { p_username: options.data.username }).then(function (check) {
+        if (check.data === false) {
+          message.textContent = 'That username is taken or not allowed. Please pick another.';
+          return;
         }
+        createAccount(client);
       });
+
+      function createAccount(client) {
+        client.auth.signUp({
+          email: document.getElementById('email').value.trim(),
+          password: document.getElementById('password').value,
+          options: options
+        }).then(function (result) {
+          if (window.hcaptcha) { try { hcaptcha.reset(); } catch (err) {} }
+          if (result.error) {
+            message.textContent = friendlyAuthError(result.error);
+          } else {
+            form.reset();
+            message.style.color = '#8c8';
+            message.textContent = 'Almost done! Check your email and tap the link to confirm your account.';
+          }
+        });
+      }
     });
   </script>
 </body>

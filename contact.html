@@ -6,6 +6,8 @@
   <title>Contact | Soultakers</title>
   <link rel="stylesheet" href="style.css">
   <script src="https://js.hcaptcha.com/1/api.js" async defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="auth.js"></script>
   <style>
     main {
       flex: 1;
@@ -33,7 +35,7 @@
     }
     .row { display: flex; gap: 0.75rem; }
     .row input { flex: 1; min-width: 0; }
-    input, textarea {
+    input, textarea, select {
       padding: 0.8rem;
       font-size: 16px;
       font-family: inherit;
@@ -53,6 +55,23 @@
     }
     #submit-button { border: none; background: #fff; color: #111; }
     #clear-button { border: 1px solid #444; background: none; color: #fff; }
+    select {
+      appearance: none;
+      -webkit-appearance: none;
+      cursor: pointer;
+      padding-right: 2.5rem;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23aaa' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.9rem center;
+    }
+    select:invalid { color: #888; }
+    [hidden] { display: none !important; }
+    #form-message {
+      min-height: 1.2rem;
+      text-align: center;
+      font-size: 0.9rem;
+      color: #e88;
+    }
     .privacy {
       font-size: 0.8rem;
       color: #777;
@@ -79,19 +98,34 @@
 
   <main>
     <h1>Contact us</h1>
-    <p class="intro">Questions, feedback, or bug reports? Send us a message.</p>
 
-    <form action="send.php" method="POST">
+    <form id="contact-form">
       <input type="text" name="website" style="display:none" tabindex="-1" autocomplete="off">
 
-      <div class="row">
+      <select id="has-account" required aria-label="Do you have an account?">
+        <option value="" disabled selected>Do you have an account? Choose one…</option>
+        <option value="yes">I have an account</option>
+        <option value="no">I don't have an account</option>
+      </select>
+
+      <!-- Account holders: checked against their account, without logging them in. -->
+      <div id="account-fields" hidden>
+        <input type="text" name="username" id="contact-username" placeholder="Username"
+               aria-label="Username" autocomplete="username"
+               style="width: 100%; box-sizing: border-box; margin-bottom: 0.75rem;">
+        <input type="password" name="password" id="contact-password" placeholder="Password"
+               aria-label="Password" autocomplete="current-password">
+      </div>
+
+      <!-- No account: name and email. -->
+      <div class="row" id="name-row">
         <input type="text" name="first_name" placeholder="First name"
                required aria-label="First name" autocomplete="given-name">
         <input type="text" name="last_name" placeholder="Last name"
                required aria-label="Last name" autocomplete="family-name">
       </div>
 
-      <input type="email" name="email" placeholder="Your email (so we can reply)"
+      <input type="email" name="email" id="contact-email" placeholder="Your email (so we can reply)"
              required aria-label="Your email" autocomplete="email">
 
       <input type="text" name="subject" placeholder="Subject"
@@ -100,14 +134,20 @@
       <textarea name="message" placeholder="Message"
                 required aria-label="Message"></textarea>
 
-      <div class="h-captcha" data-sitekey="YOUR_SITE_KEY"></div>
+      <div class="h-captcha" id="captcha" data-sitekey="YOUR_SITE_KEY"></div>
+
+      <div id="form-message" role="status"></div>
 
       <div class="buttons">
         <button type="reset" id="clear-button">Clear</button>
         <button type="submit" id="submit-button">Submit</button>
       </div>
 
-      <p class="privacy">
+      <p class="privacy" id="account-note" hidden>
+        We only use your password to confirm it's really you. It doesn't log you in.
+        We'll reply to the email address on your account.
+      </p>
+      <p class="privacy" id="guest-note">
         When you send a message, we record your IP address and browser
         type to help prevent spam and abuse.
       </p>
@@ -124,6 +164,70 @@
     document.getElementById('menu-button').addEventListener('click', function () {
       document.getElementById('nav-links').classList.toggle('open');
     });
+
+    var form = document.getElementById('contact-form');
+    var choice = document.getElementById('has-account');
+    var message = document.getElementById('form-message');
+
+    // Show the right boxes for "I have an account" / "I don't have an account".
+    function updateFields() {
+      var hasAccount = choice.value === 'yes';
+      document.getElementById('account-fields').hidden = !hasAccount;
+      document.getElementById('account-note').hidden = !hasAccount;
+      document.getElementById('name-row').hidden = hasAccount;
+      document.getElementById('contact-email').hidden = hasAccount;
+      document.getElementById('captcha').hidden = hasAccount;
+      document.getElementById('guest-note').hidden = hasAccount;
+      form.username.required = hasAccount;
+      form.password.required = hasAccount;
+      form.first_name.required = !hasAccount;
+      form.last_name.required = !hasAccount;
+      form.email.required = !hasAccount;
+      message.textContent = '';
+    }
+    choice.addEventListener('change', updateFields);
+    form.addEventListener('reset', function () { setTimeout(updateFields, 0); });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (form.website.value) return; // Hidden spam trap.
+      var auth = getAuthClient();
+      if (!auth) {
+        message.textContent = 'Sending messages isn\'t active yet. This is a preview.';
+        return;
+      }
+      var hasAccount = choice.value === 'yes';
+      message.style.color = '';
+      message.textContent = hasAccount ? 'Checking your account…' : 'Sending…';
+
+      // Supabase checks the username and password itself. It never logs
+      // anyone in, and the website never gets to see other messages.
+      auth.rpc('send_contact_message', {
+        p_has_account: hasAccount,
+        p_first_name: hasAccount ? null : form.first_name.value,
+        p_last_name: hasAccount ? null : form.last_name.value,
+        p_email: hasAccount ? null : form.email.value,
+        p_username: hasAccount ? form.username.value : null,
+        p_password: hasAccount ? form.password.value : null,
+        p_subject: form.subject.value,
+        p_message: form.message.value
+      }).then(function (result) {
+        form.password.value = '';
+        if (result.error) {
+          message.textContent = 'Sorry, your message could not be sent. Please try again.';
+        } else if (result.data === 'wrong') {
+          message.textContent = 'That username or password is wrong.';
+        } else if (result.data === 'too_many') {
+          message.textContent = 'Too many wrong tries. Please wait 15 minutes and try again.';
+        } else {
+          form.subject.value = '';
+          form.message.value = '';
+          message.style.color = '#8c8';
+          message.textContent = 'Thanks! Your message has been sent.';
+        }
+      });
+    });
   </script>
 </body>
+<script src="eye.js"></script>
 </html>
