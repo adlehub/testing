@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Play | Soultakers</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="auth.js"></script>
+  <style>
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      padding: 2rem 1rem;
+      text-align: center;
+    }
+    main[hidden] { display: none; }
+    h1 {
+      font-family: 'Grave Shade', serif;
+      font-size: clamp(2.5rem, 10vw, 5rem);
+      font-weight: normal;
+      margin: 0;
+    }
+    p { color: #ccc; line-height: 1.6; margin: 0; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="./" class="nav-brand" title="Home">
+      <img src="stlogo.png" alt="Soultakers home" width="40" height="40">
+    </a>
+    <button id="menu-button" aria-label="Menu">&#9776;</button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="about.html" data-text="About">About</a></li>
+      <li><a href="contact.html" data-text="Contact">Contact</a></li>
+      <li class="nav-cta">
+        <a href="#" class="cta-button" id="logout-link">Log out</a>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- Hidden until we've checked the visitor is logged in. -->
+  <main id="game" hidden>
+    <h1>Soultakers</h1>
+    <p>Welcome, <strong id="user-name"></strong>.</p>
+    <!-- The game will go here. -->
+    <p>The game is coming soon.</p>
+  </main>
+
+  <footer>
+    <span>&copy; 2026 Soultakers</span>
+    <a href="terms.html">Terms of Service</a>
+    <a href="privacy.html">Privacy Policy</a>
+  </footer>
+
+  <script>
+    document.getElementById('menu-button').addEventListener('click', function () {
+      document.getElementById('nav-links').classList.toggle('open');
+    });
+
+    var auth = getAuthClient();
+
+    // Not logged in? Send them to the login page.
+    if (!auth) {
+      location.replace('./');
+    } else {
+      auth.auth.getSession().then(function (result) {
+        var user = result.data.session && result.data.session.user;
+        if (!user) {
+          location.replace('./');
+          return;
+        }
+        document.getElementById('user-name').textContent =
+          (user.user_metadata && user.user_metadata.username) || user.email;
+        document.getElementById('game').hidden = false;
+      });
+    }
+
+    document.getElementById('logout-link').addEventListener('click', function (e) {
+      e.preventDefault();
+      auth.auth.signOut().then(function () { location.replace('./'); });
+    });
+  </script>
+</body>
+</html>
