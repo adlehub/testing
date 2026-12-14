@@ -63,23 +63,6 @@
       color: #ccc;
     }
     .login .remember input { padding: 0; margin: 0; width: auto; }
-    #logged-in {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.75rem;
-      color: #ccc;
-    }
-    #logged-in[hidden], .login[hidden] { display: none; }
-    #logout-button {
-      padding: 0.8rem 1.5rem;
-      font-size: 16px;
-      border: none;
-      border-radius: 6px;
-      background: #fff;
-      color: #111;
-      cursor: pointer;
-    }
     #message {
       min-height: 1.2rem;
       text-align: center;
@@ -123,11 +106,6 @@
         <a href="#" id="forgot-link">Forgot username or password?</a>
       </div>
     </form>
-
-    <div id="logged-in" hidden>
-      <p>You're logged in as <strong id="user-name"></strong>.</p>
-      <button type="button" id="logout-button">Log out</button>
-    </div>
   </main>
 
   <footer>
@@ -142,25 +120,13 @@
     });
 
     var loginForm = document.getElementById('login-form');
-    var loggedIn = document.getElementById('logged-in');
     var message = document.getElementById('message');
     var auth = getAuthClient();
 
-    function showUser(user) {
-      if (user) {
-        document.getElementById('user-name').textContent =
-          (user.user_metadata && user.user_metadata.username) || user.email;
-        loginForm.hidden = true;
-        loggedIn.hidden = false;
-      } else {
-        loginForm.hidden = false;
-        loggedIn.hidden = true;
-      }
-    }
-
+    // Already logged in? Go straight to the game.
     if (auth) {
       auth.auth.getSession().then(function (result) {
-        showUser(result.data.session && result.data.session.user);
+        if (result.data.session) location.replace('game.html');
       });
     }
 
@@ -180,15 +146,9 @@
         if (result.error) {
           message.textContent = friendlyAuthError(result.error);
         } else {
-          message.textContent = '';
-          loginForm.reset();
-          showUser(result.data.user);
+          location.href = 'game.html';
         }
       });
-    });
-
-    document.getElementById('logout-button').addEventListener('click', function () {
-      auth.auth.signOut().then(function () { showUser(null); });
     });
 
     ['forgot-link'].forEach(function (id) {
