@@ -103,7 +103,7 @@
       <div id="message" role="status"></div>
       <div class="links">
         <a href="signup.html">Create account</a>
-        <a href="#" id="forgot-link">Forgot username or password?</a>
+        <a href="forgot.html">Forgot username or password?</a>
       </div>
     </form>
   </main>
@@ -148,12 +148,6 @@
         } else {
           location.href = 'game.html';
         }
-      });
-    });
-
-    ['forgot-link'].forEach(function (id) {
-      document.getElementById(id).addEventListener('click', function (e) {
-        e.preventDefault();
       });
     });
   </script>

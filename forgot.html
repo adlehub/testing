@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forgot password | Soultakers</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="auth.js"></script>
+  <style>
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem 1rem;
+    }
+    h1 {
+      font-family: 'Grave Shade', serif;
+      font-size: clamp(2.5rem, 10vw, 4rem);
+      font-weight: normal;
+      margin: 0 0 0.5rem;
+      text-align: center;
+    }
+    .intro { color: #aaa; margin: 0 0 1.5rem; text-align: center; max-width: 420px; line-height: 1.5; }
+    form {
+      width: min(92vw, 420px);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    form[hidden] { display: none; }
+    input {
+      padding: 0.8rem;
+      font-size: 16px;
+      font-family: inherit;
+      border: 1px solid #444;
+      border-radius: 6px;
+      background: #1c1c1c;
+      color: #fff;
+    }
+    .hint { font-size: 0.8rem; color: #777; margin: -0.4rem 0 0; }
+    button[type="submit"] {
+      padding: 0.8rem;
+      font-size: 16px;
+      border: none;
+      border-radius: 6px;
+      background: #fff;
+      color: #111;
+      cursor: pointer;
+    }
+    #form-message {
+      min-height: 1.2rem;
+      text-align: center;
+      font-size: 0.9rem;
+      color: #e88;
+      max-width: 420px;
+      line-height: 1.5;
+    }
+    #form-message a, .back a { color: #ccc; }
+    .back { font-size: 0.9rem; color: #aaa; text-align: center; margin: 0.5rem 0 0; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="./" class="nav-brand" title="Home">
+      <img src="stlogo.png" alt="Soultakers home" width="40" height="40">
+    </a>
+    <button id="menu-button" aria-label="Menu">&#9776;</button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="about.html" data-text="About">About</a></li>
+      <li><a href="contact.html" data-text="Contact">Contact</a></li>
+      <li class="nav-cta">
+        <a href="./" data-text="Sign in">Sign in</a>
+        <a href="signup.html" class="cta-button">Create account</a>
+      </li>
+    </ul>
+  </nav>
+
+  <main>
+    <h1>Forgot password</h1>
+    <p class="intro">Enter the email address you signed up with. We'll email you a link to
+      choose a new password, along with your username.</p>
+
+    <form id="forgot-form">
+      <input type="email" id="email" placeholder="Email" required
+             autocomplete="email" aria-label="Email">
+      <button type="submit" id="submit-button">Send reset link</button>
+      <div id="form-message" role="status"></div>
+      <p class="back"><a href="./">Back to log in</a></p>
+    </form>
+  </main>
+
+  <footer>
+    <span>&copy; 2026 Soultakers</span>
+    <a href="terms.html">Terms of Service</a>
+    <a href="privacy.html">Privacy Policy</a>
+  </footer>
+
+  <script>
+    document.getElementById('menu-button').addEventListener('click', function () {
+      document.getElementById('nav-links').classList.toggle('open');
+    });
+
+    var form = document.getElementById('forgot-form');
+    var message = document.getElementById('form-message');
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var auth = getAuthClient();
+      if (!auth) {
+        message.textContent = 'Password reset isn\'t active yet. This is a preview.';
+        return;
+      }
+      message.style.color = '';
+      message.textContent = 'Sending…';
+      auth.auth.resetPasswordForEmail(document.getElementById('email').value.trim(), {
+        // Where the link in the email sends them.
+        redirectTo: new URL('reset.html', location.href).href
+      }).then(function (result) {
+        if (result.error && /rate limit|too many/i.test(result.error.message || '')) {
+          message.textContent = friendlyAuthError(result.error);
+          return;
+        }
+        // Same message whether or not the email has an account, so this page
+        // can't be used to find out who has signed up.
+        form.reset();
+        message.style.color = '#8c8';
+        message.textContent = 'If there\'s an account with that email, a reset link is on its way. ' +
+          'Check your inbox and spam folder.';
+      });
+    });
+  </script>
+</body>
+</html>
