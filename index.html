@@ -63,6 +63,9 @@
       color: #ccc;
     }
     .login .remember input { padding: 0; margin: 0; width: auto; }
+    /* Invisible until we know the visitor isn't logged in, so logged-in
+       players go straight to the game without a flash of the form. */
+    .login.checking { visibility: hidden; }
     #message {
       min-height: 1.2rem;
       text-align: center;
@@ -90,7 +93,7 @@
   <main>
     <h1>Soultakers</h1>
 
-    <form class="login" id="login-form">
+    <form class="login checking" id="login-form">
       <input type="email" id="email" name="email" required
              placeholder="Email" autocomplete="email" aria-label="Email">
       <input type="password" id="password" name="password"
@@ -123,11 +126,16 @@
     var message = document.getElementById('message');
     var auth = getAuthClient();
 
-    // Already logged in? Go straight to the game.
+    function showLoginForm() { loginForm.classList.remove('checking'); }
+
+    // Already logged in? Go straight to the game. Otherwise show the form.
     if (auth) {
       auth.auth.getSession().then(function (result) {
         if (result.data.session) location.replace('game.html');
-      });
+        else showLoginForm();
+      }, showLoginForm);
+    } else {
+      showLoginForm();
     }
 
     loginForm.addEventListener('submit', function (e) {
