@@ -94,8 +94,10 @@
     <h1>Soultakers</h1>
 
     <form class="login checking" id="login-form">
-      <input type="email" id="email" name="email" required
-             placeholder="Email" autocomplete="email" aria-label="Email">
+      <input type="text" id="email" name="email" required
+             placeholder="Email or username" autocomplete="username"
+             autocapitalize="none" autocorrect="off" spellcheck="false"
+             aria-label="Email or username">
       <input type="password" id="password" name="password"
              placeholder="Password" autocomplete="current-password" aria-label="Password" required>
       <label class="remember">
@@ -147,16 +149,38 @@
       setRemember(document.getElementById('remember').checked);
       auth = getAuthClient();
       message.textContent = 'Logging in…';
-      auth.auth.signInWithPassword({
-        email: document.getElementById('email').value.trim(),
-        password: document.getElementById('password').value
-      }).then(function (result) {
-        if (result.error) {
-          message.textContent = friendlyAuthError(result.error);
-        } else {
-          location.href = 'game.html';
-        }
-      });
+      var login = document.getElementById('email').value.trim();
+      var password = document.getElementById('password').value;
+
+      function logIn(email) {
+        auth.auth.signInWithPassword({ email: email, password: password })
+          .then(function (result) {
+            if (result.error) {
+              message.textContent = friendlyAuthError(result.error);
+            } else {
+              location.href = 'game.html';
+            }
+          });
+      }
+
+      // An @ means it's an email. Otherwise it's a username: ask Supabase
+      // for the matching email, which it only gives if the password is right.
+      if (login.indexOf('@') !== -1) {
+        logIn(login);
+      } else {
+        auth.rpc('email_for_login', { p_username: login, p_password: password })
+          .then(function (result) {
+            if (result.error) {
+              message.textContent = 'Something went wrong. Please try again.';
+            } else if (result.data === 'too_many') {
+              message.textContent = 'Too many wrong tries. Please wait 15 minutes and try again.';
+            } else if (!result.data) {
+              message.textContent = 'Wrong email, username or password.';
+            } else {
+              logIn(result.data);
+            }
+          });
+      }
     });
   </script>
 </body>
