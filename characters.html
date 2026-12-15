@@ -6,72 +6,82 @@
   <title>Characters | Soultakers</title>
   <link rel="stylesheet" href="style.css">
   <style>
-    main {
-      flex: 1;
-      width: min(94vw, 1100px);
-      margin: 0 auto;
-      padding: 2rem 0 3rem;
-    }
+    main { flex: 1; width: min(94vw, 1100px); margin: 0 auto; padding: 2rem 0 3rem; }
     h1 {
-      font-family: 'Grave Shade', serif;
-      font-size: clamp(2.5rem, 10vw, 4rem);
-      font-weight: normal;
-      margin: 0 0 2rem;
-      text-align: center;
-    }
-    h2 {
-      font-family: 'Grave Shade', serif;
-      font-weight: normal;
-      font-size: clamp(2rem, 7vw, 2.8rem);
-      margin: 0 0 1rem;
-      padding-bottom: 0.5rem;
-      text-align: center;
-      border-bottom: 1px solid var(--side);
-      color: var(--side);
+      font-family: 'Grave Shade', serif; font-weight: normal;
+      font-size: clamp(2.5rem, 10vw, 4rem); margin: 0 0 1.5rem; text-align: center;
     }
     .light { --side: #e8d9a8; }
     .dark  { --side: #b06a6a; }
-    /* Light on the left, Dark on the right, at every screen size. */
-    .sides {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 2rem;
-      align-items: start;
+
+    /* Filter bar */
+    .filters {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1rem 1.5rem;
+      padding: 0.9rem 1.2rem; margin-bottom: 2rem;
+      background: #181818; border: 1px solid #333; border-radius: 10px;
     }
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-      gap: 1.25rem;
+    .filters .title {
+      flex-basis: 100%; text-align: center; margin: 0 0 -0.25rem;
+      font-size: 0.85rem; letter-spacing: 0.25em; text-transform: uppercase; color: #ccc; font-weight: 600;
     }
-    .card {
-      border: 1px solid #333;
-      border-radius: 10px;
-      background: #1a1a1a;
-      overflow: hidden;
+    .filters .label { font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: #888; }
+    .group { display: flex; align-items: center; gap: 0.6rem; }
+    .pills { display: flex; border: 1px solid #444; border-radius: 6px; overflow: hidden; }
+    .pills button {
+      background: none; border: 0; color: #aaa; padding: 0.5rem 0.9rem;
+      font: inherit; font-size: 0.9rem; cursor: pointer;
     }
-    .picture {
-      aspect-ratio: 1;
-      display: grid;
-      place-items: center;
-      background: #161616;
-      border-bottom: 1px solid #333;
+    .pills button + button { border-left: 1px solid #444; }
+    .pills button.on { background: #fff; color: #111; font-weight: 600; }
+    .search {
+      flex: 1; min-width: 180px; display: flex; align-items: center; gap: 0.5rem;
+      background: #111; border: 1px solid #444; border-radius: 6px; padding: 0 0.8rem;
     }
-    .picture img { width: 100%; height: 100%; object-fit: cover; }
-    .info { padding: 1rem; }
-    .name { margin: 0 0 0.25rem; font-size: 1.15rem; }
-    .kind {
-      margin: 0 0 0.6rem;
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--side);
+    .search input {
+      flex: 1; background: none; border: 0; color: #fff; font: inherit; font-size: 16px;
+      padding: 0.55rem 0; outline: none;
     }
-    .about { margin: 0; color: #aaa; line-height: 1.5; font-size: 0.95rem; }
+
+    /* Light left, Dark right */
+    .sides { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start; }
+    .sides.one { grid-template-columns: 1fr; }
+    h2 {
+      font-family: 'Grave Shade', serif; font-weight: normal; font-size: clamp(2rem, 6vw, 2.6rem);
+      margin: 0 0 1rem; padding-bottom: 0.4rem; text-align: center;
+      color: var(--side); border-bottom: 1px solid var(--side);
+    }
+    .tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
+    /* Showing one side only: keep 2 columns, centred, not stretched across the page. */
+    .sides.one section { width: min(100%, 540px); margin: 0 auto; }
+    .tile {
+      position: relative; aspect-ratio: 4 / 3; border-radius: 8px; overflow: hidden;
+      background: linear-gradient(160deg, #222, #151515); border: 1px solid #333;
+      display: flex; align-items: flex-end; cursor: pointer;
+    }
+    .tile:hover { border-color: var(--side); }
+    .tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .tile .name, .tile .tag { z-index: 1; }
+    .tile .name {
+      width: 100%; padding: 0.6rem 0.7rem; font-weight: 600;
+      background: linear-gradient(transparent, rgba(0,0,0,0.75));
+    }
+    .tile .tag {
+      position: absolute; top: 0.5rem; left: 0.5rem; font-size: 0.65rem; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--side); border: 1px solid var(--side);
+      border-radius: 4px; padding: 0.1rem 0.35rem;
+    }
+    .empty { color: #777; text-align: center; padding: 2rem 0; }
+
+    /* Phones: Light and Dark stay side by side, one tile per row on each side.
+       The LIGHT/DARK tag is hidden (the heading already says it). */
     @media (max-width: 600px) {
       .sides { gap: 0.75rem; }
-      .cards { grid-template-columns: 1fr; gap: 0.75rem; }
-      .info { padding: 0.75rem; }
-      .picture svg { width: 60px; height: 60px; }
+      .tiles { grid-template-columns: 1fr; }
+      .tile .tag { display: none; }
+      .tile .name { font-size: 0.95rem; }
+      .sides.one section { width: 100%; }
+      .sides.one .tiles { grid-template-columns: 1fr 1fr; }
+      .search { flex-basis: 100%; }
     }
   </style>
 </head>
@@ -95,97 +105,29 @@
   <main>
     <h1>Characters</h1>
 
-    <!--
-      To add a character, copy one <article class="card"> ... </article> block
-      and change the name, kind and description. For a picture, upload the
-      image to the repo and replace the <svg> ... </svg> with:
-        <img src="your-picture.png" alt="Character name">
-    -->
-
-    <div class="sides">
-    <section class="light">
-      <h2>Light</h2>
-      <div class="cards">
-        <article class="card">
-          <div class="picture">
-            <svg width="90" height="90" viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="1.2" aria-hidden="true">
-              <circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"></path>
-            </svg>
-          </div>
-          <div class="info">
-            <h3 class="name">Coming soon</h3>
-            <p class="kind">Wizard</p>
-            <p class="about">A new character will be revealed here.</p>
-          </div>
-        </article>
-        <article class="card">
-          <div class="picture">
-            <svg width="90" height="90" viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="1.2" aria-hidden="true">
-              <circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"></path>
-            </svg>
-          </div>
-          <div class="info">
-            <h3 class="name">Coming soon</h3>
-            <p class="kind">Dragon</p>
-            <p class="about">A new character will be revealed here.</p>
-          </div>
-        </article>
-        <article class="card">
-          <div class="picture">
-            <svg width="90" height="90" viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="1.2" aria-hidden="true">
-              <circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"></path>
-            </svg>
-          </div>
-          <div class="info">
-            <h3 class="name">Coming soon</h3>
-            <p class="kind">Soultaker</p>
-            <p class="about">A new character will be revealed here.</p>
-          </div>
-        </article>
+    <div class="filters">
+      <p class="title">Filter</p>
+      <div class="group">
+        <span class="label">Side</span>
+        <div class="pills" id="side">
+          <button class="on" data-v="all">All</button><button data-v="light">Light</button><button data-v="dark">Dark</button>
+        </div>
       </div>
-    </section>
-
-    <section class="dark">
-      <h2>Dark</h2>
-      <div class="cards">
-        <article class="card">
-          <div class="picture">
-            <svg width="90" height="90" viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="1.2" aria-hidden="true">
-              <circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"></path>
-            </svg>
-          </div>
-          <div class="info">
-            <h3 class="name">Coming soon</h3>
-            <p class="kind">Wizard</p>
-            <p class="about">A new character will be revealed here.</p>
-          </div>
-        </article>
-        <article class="card">
-          <div class="picture">
-            <svg width="90" height="90" viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="1.2" aria-hidden="true">
-              <circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"></path>
-            </svg>
-          </div>
-          <div class="info">
-            <h3 class="name">Coming soon</h3>
-            <p class="kind">Dragon</p>
-            <p class="about">A new character will be revealed here.</p>
-          </div>
-        </article>
-        <article class="card">
-          <div class="picture">
-            <svg width="90" height="90" viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="1.2" aria-hidden="true">
-              <circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"></path>
-            </svg>
-          </div>
-          <div class="info">
-            <h3 class="name">Coming soon</h3>
-            <p class="kind">Soultaker</p>
-            <p class="about">A new character will be revealed here.</p>
-          </div>
-        </article>
+      <div class="group">
+        <span class="label">Order</span>
+        <div class="pills" id="order">
+          <button class="on" data-v="az">A–Z</button><button data-v="za">Z–A</button>
+        </div>
       </div>
-    </section>
+      <label class="search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <input id="q" type="search" placeholder="Search by name" aria-label="Search by name">
+      </label>
+    </div>
+
+    <div class="sides" id="sides">
+      <section class="light" id="light"><h2>Light</h2><div class="tiles"></div></section>
+      <section class="dark" id="dark"><h2>Dark</h2><div class="tiles"></div></section>
     </div>
   </main>
 
@@ -196,9 +138,70 @@
   </footer>
 
   <script>
-    document.getElementById('menu-button').addEventListener('click', function () {
-      document.getElementById('nav-links').classList.toggle('open');
-    });
+    // ===== Your characters =====
+    // One line per character: [ 'Name', 'light' or 'dark', 'picture file' ].
+    // Leave the picture as '' for a blank tile. To add a picture, upload the
+    // image to the repo (for example dragon.png) and put its name here.
+    var characters = [
+      ['Light One',   'light', ''],
+      ['Light Two',   'light', ''],
+      ['Light Three', 'light', ''],
+      ['Light Four',  'light', ''],
+      ['Light Five',  'light', ''],
+      ['Light Six',   'light', ''],
+      ['Dark One',    'dark',  ''],
+      ['Dark Two',    'dark',  ''],
+      ['Dark Three',  'dark',  ''],
+      ['Dark Four',   'dark',  ''],
+      ['Dark Five',   'dark',  ''],
+      ['Dark Six',    'dark',  '']
+    ];
+    // ============================
+    var state = { side: 'all', order: 'az', q: '' };
+    function draw() {
+      ['light','dark'].forEach(function (side) {
+        var box = document.querySelector('#' + side + ' .tiles');
+        var list = characters.filter(function (c) {
+          return c[1] === side && c[0].toLowerCase().indexOf(state.q) !== -1;
+        }).sort(function (a, b) { return a[0].localeCompare(b[0]); });
+        if (state.order === 'za') list.reverse();
+        box.innerHTML = '';
+        if (!list.length) {
+          box.innerHTML = '<p class="empty">No matches</p>';
+        }
+        list.forEach(function (c) {
+          var tile = document.createElement('div');
+          tile.className = 'tile';
+          if (c[2]) {
+            var img = document.createElement('img');
+            img.src = c[2];
+            img.alt = c[0];
+            tile.appendChild(img);
+          }
+          var tag = document.createElement('span');
+          tag.className = 'tag';
+          tag.textContent = side;
+          var name = document.createElement('span');
+          name.className = 'name';
+          name.textContent = c[0];
+          tile.appendChild(tag);
+          tile.appendChild(name);
+          box.appendChild(tile);
+        });
+        document.getElementById(side).hidden = state.side !== 'all' && state.side !== side;
+      });
+      document.getElementById('sides').classList.toggle('one', state.side !== 'all');
+    }
+    function pills(id, key) {
+      document.getElementById(id).addEventListener('click', function (e) {
+        if (!e.target.dataset.v) return;
+        this.querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', b === e.target); });
+        state[key] = e.target.dataset.v; draw();
+      });
+    }
+    pills('side', 'side'); pills('order', 'order');
+    document.getElementById('q').addEventListener('input', function () { state.q = this.value.trim().toLowerCase(); draw(); });
+    draw();
   </script>
 </body>
 </html>
