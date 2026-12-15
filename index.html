@@ -95,9 +95,9 @@
 
     <form class="login checking" id="login-form">
       <input type="text" id="email" name="email" required
-             placeholder="Email or username" autocomplete="username"
+             placeholder="Username or email" autocomplete="username"
              autocapitalize="none" autocorrect="off" spellcheck="false"
-             aria-label="Email or username">
+             aria-label="Username or email">
       <input type="password" id="password" name="password"
              placeholder="Password" autocomplete="current-password" aria-label="Password" required>
       <label class="remember">
@@ -175,7 +175,7 @@
             } else if (result.data === 'too_many') {
               message.textContent = 'Too many wrong tries. Please wait 15 minutes and try again.';
             } else if (!result.data) {
-              message.textContent = 'Wrong email, username or password.';
+              message.textContent = 'Wrong username, email or password.';
             } else {
               logIn(result.data);
             }
