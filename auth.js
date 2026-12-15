@@ -33,7 +33,7 @@ function setRemember(remember) {
 // Turns Supabase's error messages into plain ones for visitors.
 function friendlyAuthError(error) {
   var text = (error && error.message) || '';
-  if (/invalid login credentials/i.test(text)) return 'Wrong email, username or password.';
+  if (/invalid login credentials/i.test(text)) return 'Wrong username, email or password.';
   if (/email not confirmed/i.test(text)) return 'Please confirm your email first. Check your inbox.';
   if (/already registered/i.test(text)) return 'An account with that email already exists.';
   if (/database error saving new user/i.test(text)) return 'That username is taken or not allowed. Please pick another.';
