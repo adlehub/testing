@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>News | Soultakers</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    main { flex: 1; width: min(94vw, 820px); margin: 0 auto; padding: 2rem 0 3rem; }
+    h1 {
+      font-family: 'Grave Shade', serif; font-weight: normal;
+      font-size: clamp(2.5rem, 10vw, 4rem); margin: 0 0 1.5rem; text-align: center;
+    }
+    .news    { --kind: #e8d9a8; }
+    .updates { --kind: #8fb3d9; }
+    .store   { --kind: #b06a6a; }
+
+    /* Tabs */
+    .tabs {
+      display: flex; justify-content: center; gap: 0.25rem; flex-wrap: wrap;
+      border-bottom: 1px solid #333; margin-bottom: 1.75rem;
+    }
+    .tabs button {
+      background: none; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px;
+      color: #999; font: inherit; font-size: 1rem; padding: 0.7rem 1.1rem; cursor: pointer;
+    }
+    .tabs button:hover { color: #fff; }
+    .tabs button.on { color: #fff; font-weight: 600; border-bottom-color: #fff; }
+
+    /* Posts */
+    .post {
+      display: flex; gap: 1.1rem; padding: 1.1rem; margin-bottom: 1rem;
+      background: #181818; border: 1px solid #333; border-radius: 10px;
+    }
+    .post .pic {
+      flex: 0 0 180px; aspect-ratio: 16 / 9; border-radius: 6px; overflow: hidden;
+      background: linear-gradient(160deg, #262626, #161616); border: 1px solid #2c2c2c;
+    }
+    .post .pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .post .info { flex: 1; min-width: 0; }
+    .post .meta { display: flex; align-items: center; gap: 0.6rem; font-size: 0.8rem; color: #888; }
+    .post .kind {
+      color: var(--kind); border: 1px solid var(--kind); border-radius: 4px;
+      padding: 0.05rem 0.4rem; font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase;
+    }
+    .post h2 { margin: 0.45rem 0 0.35rem; font-size: 1.2rem; }
+    .post p { margin: 0; color: #bbb; line-height: 1.5; }
+    .empty { color: #777; text-align: center; padding: 2.5rem 0; }
+
+    /* Phones: picture on top, text underneath. */
+    @media (max-width: 600px) {
+      .post { flex-direction: column; }
+      .post .pic { flex-basis: auto; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="./" class="nav-brand" title="Home">
+      <img src="stlogo.png" alt="Soultakers home" width="40" height="40">
+    </a>
+    <button id="menu-button" aria-label="Menu">&#9776;</button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="about.html" data-text="About">About</a></li>
+      <li><a href="characters.html" data-text="Characters">Characters</a></li>
+      <li><a href="news.html" class="active" data-text="News">News</a></li>
+      <li><a href="contact.html" data-text="Contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <h1>News</h1>
+
+    <div class="tabs" id="tabs" role="tablist">
+      <button type="button" data-tab="all" class="on">All</button>
+      <button type="button" data-tab="news">News</button>
+      <button type="button" data-tab="updates">Updates</button>
+      <button type="button" data-tab="store">Store</button>
+    </div>
+
+    <div id="posts"></div>
+  </main>
+
+  <footer>
+    <span>&copy; 2026 Soultakers</span>
+    <a href="terms.html">Terms of Service</a>
+    <a href="privacy.html">Privacy Policy</a>
+  </footer>
+
+  <script>
+    document.getElementById('menu-button').addEventListener('click', function () {
+      document.getElementById('nav-links').classList.toggle('open');
+    });
+
+    // One post per line: [ 'date (YYYY-MM-DD)', 'news', 'updates' or 'store', 'Title', 'Text', 'picture file' ].
+    // Newest posts show first. Leave the picture as '' for none.
+    var posts = [
+      ['2026-12-16', 'news',    'Welcome to Soultakers', 'This is where you\'ll find announcements about the game.', ''],
+      ['2026-12-10', 'updates', 'Characters page is up', 'Meet the Light and Dark sides. More characters will be revealed over time.', 'stlogo.png'],
+      ['2026-12-01', 'updates', 'Work has started', 'The first pieces of Soultakers are coming together.', '']
+    ];
+
+    var labels = { news: 'News', updates: 'Updates', store: 'Store' };
+    var emptyText = {
+      all: 'No posts yet. Check back soon.',
+      news: 'No news yet. Check back soon.',
+      updates: 'No updates yet. Check back soon.',
+      store: 'Nothing in the store yet. Check back soon.'
+    };
+    var list = document.getElementById('posts');
+    var buttons = document.querySelectorAll('#tabs button');
+
+    function niceDate(d) {
+      var p = d.split('-');
+      return new Date(p[0], p[1] - 1, p[2]).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+    }
+
+    function show(tab) {
+      if (!emptyText[tab]) tab = 'all';
+      buttons.forEach(function (b) { b.classList.toggle('on', b.dataset.tab === tab); });
+      list.textContent = '';
+      var shown = posts
+        .filter(function (p) { return tab === 'all' || p[1] === tab; })
+        .sort(function (a, b) { return b[0].localeCompare(a[0]); });
+      if (!shown.length) {
+        var none = document.createElement('p');
+        none.className = 'empty';
+        none.textContent = emptyText[tab];
+        list.appendChild(none);
+        return;
+      }
+      shown.forEach(function (p) {
+        var post = document.createElement('article');
+        post.className = 'post ' + p[1];
+        // Picture box only when the post has a picture.
+        if (p[4]) {
+          var pic = document.createElement('div');
+          pic.className = 'pic';
+          var img = document.createElement('img');
+          img.src = p[4];
+          img.alt = '';
+          pic.appendChild(img);
+          post.appendChild(pic);
+        }
+        var info = document.createElement('div');
+        info.className = 'info';
+        var meta = document.createElement('div');
+        meta.className = 'meta';
+        var kind = document.createElement('span');
+        kind.className = 'kind';
+        kind.textContent = labels[p[1]];
+        var date = document.createElement('time');
+        date.textContent = niceDate(p[0]);
+        meta.append(kind, date);
+        var title = document.createElement('h2');
+        title.textContent = p[2];
+        var text = document.createElement('p');
+        text.textContent = p[3];
+        info.append(meta, title, text);
+        post.appendChild(info);
+        list.appendChild(post);
+      });
+    }
+
+    // Each tab has its own link, e.g. news.html#store
+    buttons.forEach(function (b) {
+      b.addEventListener('click', function () { history.replaceState(null, '', '#' + b.dataset.tab); show(b.dataset.tab); });
+    });
+    show(location.hash.slice(1));
+  </script>
+</body>
+</html>
