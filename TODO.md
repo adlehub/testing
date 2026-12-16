@@ -4,11 +4,12 @@ Tick items off as they're done. Most important first.
 
 ## 1. Fix what looks broken or unfinished
 
-- [ ] **"I am human" check (hCaptcha):** set it up with a real key, or hide it until then (the Contact page shows an error right now)
+- [ ] **"I am human" check (hCaptcha):** turned off for now. Set it up with a real key before launch
 - [ ] **About page:** replace the "Add a short description…" and "Add a few sentences…" placeholder text with your own words
 - [ ] **About page:** add a creator photo, or remove the photo circle
-- [ ] **Terms of Service:** fill in "[your state or country]" and check the rest
-- [ ] **Privacy Policy:** remove "[Update when accounts go live]" and say what's collected (name, email and contact messages) and that Supabase stores it
+- [ ] **Terms of Service:** have a lawyer check the "no warranty" section before launch
+- [ ] **Contact messages:** delete messages older than 12 months (the Privacy Policy promises this)
+- [ ] **Privacy Policy and Terms:** update the host's name when the site moves off GitHub Pages
 
 ## 2. Make the home page show what Soultakers is
 
@@ -51,4 +52,5 @@ Hidden for now, because Steam will handle player logins. The pages are still in 
 - [x] Messages saved in Supabase, verified or not verified
 - [x] Login form no longer flashes for logged-in players
 - [x] Characters page: Light and Dark, 6 each, with Side, Order and Search filters
+- [x] Privacy Policy and Terms updated for a site without accounts
 - [x] Showcase plan: accounts hidden, home page says "Coming soon to Steam", About page mentions Steam
