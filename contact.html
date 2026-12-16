@@ -90,10 +90,6 @@
       <li><a href="about.html" data-text="About">About</a></li>
       <li><a href="characters.html" data-text="Characters">Characters</a></li>
       <li><a href="contact.html" class="active" data-text="Contact">Contact</a></li>
-      <li class="nav-cta">
-        <a href="./" data-text="Sign in">Sign in</a>
-        <a href="signup.html" class="cta-button">Create account</a>
-      </li>
     </ul>
   </nav>
 
@@ -103,10 +99,11 @@
     <form id="contact-form">
       <input type="text" name="website" style="display:none" tabindex="-1" autocomplete="off">
 
-      <select id="has-account" required aria-label="Do you have an account?">
-        <option value="" disabled selected>Do you have an account? Choose one…</option>
+      <!-- Hidden for now: everyone uses the "no account" version. -->
+      <select id="has-account" required hidden aria-label="Do you have an account?">
+        <option value="" disabled>Do you have an account? Choose one…</option>
         <option value="yes">I have an account</option>
-        <option value="no">I don't have an account</option>
+        <option value="no" selected>I don't have an account</option>
       </select>
 
       <!-- Account holders: checked against their account, without logging them in. -->

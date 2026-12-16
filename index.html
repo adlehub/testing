@@ -5,8 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Soultakers</title>
   <link rel="stylesheet" href="style.css">
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="auth.js"></script>
   <style>
     main {
       flex: 1;
@@ -23,54 +21,11 @@
       font-weight: normal;
       margin: 0;
     }
-    .login {
-      width: min(90vw, 320px);
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-    }
-    .login input {
-      padding: 0.8rem;
-      font-size: 16px;
-      border: 1px solid #444;
-      border-radius: 6px;
-      background: #1c1c1c;
-      color: #fff;
-    }
-    .login button {
-      padding: 0.8rem;
-      font-size: 16px;
-      border: none;
-      border-radius: 6px;
-      background: #fff;
-      color: #111;
-      cursor: pointer;
-    }
-    .links {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.5rem;
-      margin-top: 0.5rem;
-      font-size: 0.9rem;
-    }
-    .links a { color: #aaa; }
-    .login .remember {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: 0.9rem;
-      color: #ccc;
-    }
-    .login .remember input { padding: 0; margin: 0; width: auto; }
-    /* Invisible until we know the visitor isn't logged in, so logged-in
-       players go straight to the game without a flash of the form. */
-    .login.checking { visibility: hidden; }
-    #message {
-      min-height: 1.2rem;
-      text-align: center;
-      font-size: 0.85rem;
+    .tagline {
+      margin: 0;
+      font-size: 1.2rem;
       color: #aaa;
+      text-align: center;
     }
   </style>
 </head>
@@ -84,34 +39,13 @@
       <li><a href="about.html" data-text="About">About</a></li>
       <li><a href="characters.html" data-text="Characters">Characters</a></li>
       <li><a href="contact.html" data-text="Contact">Contact</a></li>
-      <li class="nav-cta">
-        <a href="./" class="active" data-text="Sign in">Sign in</a>
-        <a href="signup.html" class="cta-button">Create account</a>
-      </li>
     </ul>
   </nav>
 
   <main>
     <h1>Soultakers</h1>
 
-    <form class="login checking" id="login-form">
-      <input type="text" id="email" name="email" required
-             placeholder="Username or email" autocomplete="username"
-             autocapitalize="none" autocorrect="off" spellcheck="false"
-             aria-label="Username or email">
-      <input type="password" id="password" name="password"
-             placeholder="Password" autocomplete="current-password" aria-label="Password" required>
-      <label class="remember">
-        <input type="checkbox" id="remember">
-        <span>Keep me logged in</span>
-      </label>
-      <button type="submit" id="login-button">Log in</button>
-      <div id="message" role="status"></div>
-      <div class="links">
-        <a href="signup.html">Create account</a>
-        <a href="forgot.html">Forgot password?</a>
-      </div>
-    </form>
+    <p class="tagline">Coming soon to Steam.</p>
   </main>
 
   <footer>
@@ -123,65 +57,6 @@
   <script>
     document.getElementById('menu-button').addEventListener('click', function () {
       document.getElementById('nav-links').classList.toggle('open');
-    });
-
-    var loginForm = document.getElementById('login-form');
-    var message = document.getElementById('message');
-    var auth = getAuthClient();
-
-    function showLoginForm() { loginForm.classList.remove('checking'); }
-
-    // Already logged in? Go straight to the game. Otherwise show the form.
-    if (auth) {
-      auth.auth.getSession().then(function (result) {
-        if (result.data.session) location.replace('game.html');
-        else showLoginForm();
-      }, showLoginForm);
-    } else {
-      showLoginForm();
-    }
-
-    loginForm.addEventListener('submit', function (e) {
-      e.preventDefault();
-      if (!authIsConfigured()) {
-        message.textContent = 'Login isn\'t active yet. This is a preview.';
-        return;
-      }
-      setRemember(document.getElementById('remember').checked);
-      auth = getAuthClient();
-      message.textContent = 'Logging in…';
-      var login = document.getElementById('email').value.trim();
-      var password = document.getElementById('password').value;
-
-      function logIn(email) {
-        auth.auth.signInWithPassword({ email: email, password: password })
-          .then(function (result) {
-            if (result.error) {
-              message.textContent = friendlyAuthError(result.error);
-            } else {
-              location.href = 'game.html';
-            }
-          });
-      }
-
-      // An @ means it's an email. Otherwise it's a username: ask Supabase
-      // for the matching email, which it only gives if the password is right.
-      if (login.indexOf('@') !== -1) {
-        logIn(login);
-      } else {
-        auth.rpc('email_for_login', { p_username: login, p_password: password })
-          .then(function (result) {
-            if (result.error) {
-              message.textContent = 'Something went wrong. Please try again.';
-            } else if (result.data === 'too_many') {
-              message.textContent = 'Too many wrong tries. Please wait 15 minutes and try again.';
-            } else if (!result.data) {
-              message.textContent = 'Wrong username, email or password.';
-            } else {
-              logIn(result.data);
-            }
-          });
-      }
     });
   </script>
 </body>

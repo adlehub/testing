@@ -4,24 +4,26 @@ Tick items off as they're done. Most important first.
 
 ## 1. Fix what looks broken or unfinished
 
-- [ ] **"I am human" check (hCaptcha):** set it up with a real key, or hide it until then (Sign up and Contact pages show an error right now)
+- [ ] **"I am human" check (hCaptcha):** set it up with a real key, or hide it until then (the Contact page shows an error right now)
 - [ ] **About page:** replace the "Add a short description…" and "Add a few sentences…" placeholder text with your own words
 - [ ] **About page:** add a creator photo, or remove the photo circle
 - [ ] **Terms of Service:** fill in "[your state or country]" and check the rest
-- [ ] **Privacy Policy:** remove "[Update when accounts go live]" and say what's collected (email, username, contact messages), that Supabase stores it, and the 13+ age rule
+- [ ] **Privacy Policy:** remove "[Update when accounts go live]" and say what's collected (name, email and contact messages) and that Supabase stores it
 
 ## 2. Make the home page show what Soultakers is
 
-- [ ] Turn the home page into a short pitch: logo, one or two lines about the game, an image, and **Create account** / **Sign in** buttons
-- [ ] Move the login form to its own **Sign in** page
+- [ ] Turn the home page into a short pitch: logo, one or two lines about the game, and an image
+- [ ] Make a Steam "Coming Soon" page, then add a **Wishlist on Steam** button to the home page
+- [ ] Newsletter sign-up (just an email box) so fans hear the news
+- [ ] News / Devlog page
+- [ ] Screenshots or a trailer, once there's game art (make the repo private first)
+- [ ] Store: if you sell merch, use a store service (Shopify, Fourthwall or Printful). The game, soundtrack and DLC sell on Steam
 
 ## 3. Polish
 
-- [ ] Nav bar: when logged in, show your username and **Log out** instead of **Sign in / Create account** on every page
-- [ ] Set up Resend (custom email) so Supabase emails say Soultakers and include the username
+- [ ] Set up Resend (custom email) so emails come from Soultakers
 - [ ] Email notifications when a Contact message arrives (uses Resend too)
 - [ ] Characters page: add real names, sides and pictures when you're ready to reveal them
-- [ ] Contact page: after logging in from Contact, return to Contact instead of the game page
 
 ## 4. Before real game content goes up
 
@@ -29,6 +31,13 @@ Tick items off as they're done. Most important first.
 - [ ] Choose a web host and buy your own domain name
 - [ ] Move the site to the new host, and update the addresses in Supabase (Site URL and Redirect URLs)
 - [ ] Look into trademarking the name "Soultakers" and the logo
+
+## On hold – website accounts
+
+Hidden for now, because Steam will handle player logins. The pages are still in the repo, and everything is still saved in Supabase.
+
+- [ ] Decide later: bring accounts back, or use **Sign in through Steam** instead
+- [ ] If they come back: show the login on its own Sign in page, put Sign in / Create account back in the nav, and show the "Do you have an account?" choice on Contact again
 
 ## Done ✅
 
@@ -42,3 +51,4 @@ Tick items off as they're done. Most important first.
 - [x] Messages saved in Supabase, verified or not verified
 - [x] Login form no longer flashes for logged-in players
 - [x] Characters page: Light and Dark, 6 each, with Side, Order and Search filters
+- [x] Showcase plan: accounts hidden, home page says "Coming soon to Steam", About page mentions Steam
