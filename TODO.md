@@ -16,7 +16,6 @@ Tick items off as they're done. Most important first.
 - [ ] Turn the home page into a short pitch: logo, one or two lines about the game, and an image
 - [ ] Make a Steam "Coming Soon" page, then add a **Wishlist on Steam** button to the home page
 - [ ] Newsletter sign-up (just an email box) so fans hear the news
-- [ ] News / Devlog page
 - [ ] Screenshots or a trailer, once there's game art (make the repo private first)
 - [ ] Store: if you sell merch, use a store service (Shopify, Fourthwall or Printful). The game, soundtrack and DLC sell on Steam
 
@@ -53,4 +52,5 @@ Hidden for now, because Steam will handle player logins. The pages are still in 
 - [x] Login form no longer flashes for logged-in players
 - [x] Characters page: Light and Dark, 6 each, with Side, Order and Search filters
 - [x] Privacy Policy and Terms updated for a site without accounts
+- [x] News page with All, News, Updates and Store tabs
 - [x] Showcase plan: accounts hidden, home page says "Coming soon to Steam", About page mentions Steam
