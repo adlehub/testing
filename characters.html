@@ -65,19 +65,18 @@
       width: 100%; padding: 0.6rem 0.7rem; font-weight: 600;
       background: linear-gradient(transparent, rgba(0,0,0,0.75));
     }
+    /* White cross in the corner: upright for Light, upside down for Dark. */
     .tile .tag {
-      position: absolute; top: 0.5rem; left: 0.5rem; font-size: 0.65rem; letter-spacing: 0.1em;
-      text-transform: uppercase; color: var(--side); border: 1px solid var(--side);
-      border-radius: 4px; padding: 0.1rem 0.35rem;
+      position: absolute; top: 0.55rem; left: 0.55rem; width: 14px; height: 24px;
+      fill: #fff; filter: drop-shadow(0 1px 2px rgba(0,0,0,0.8));
     }
+    .dark .tile .tag { transform: rotate(180deg); }
     .empty { color: #777; text-align: center; padding: 2rem 0; }
 
-    /* Phones: Light and Dark stay side by side, one tile per row on each side.
-       The LIGHT/DARK tag is hidden (the heading already says it). */
+    /* Phones: Light and Dark stay side by side, one tile per row on each side. */
     @media (max-width: 600px) {
       .sides { gap: 0.75rem; }
       .tiles { grid-template-columns: 1fr; }
-      .tile .tag { display: none; }
       .tile .name { font-size: 0.95rem; }
       .sides.one section { width: 100%; }
       .sides.one .tiles { grid-template-columns: 1fr 1fr; }
@@ -180,9 +179,12 @@
             img.alt = c[0];
             tile.appendChild(img);
           }
-          var tag = document.createElement('span');
-          tag.className = 'tag';
-          tag.textContent = side;
+          // The cross: a tall bar and a short bar near the top.
+          var tag = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+          tag.setAttribute('class', 'tag');
+          tag.setAttribute('viewBox', '0 0 14 24');
+          tag.setAttribute('aria-label', side === 'light' ? 'Light' : 'Dark');
+          tag.innerHTML = '<rect x="5.5" y="0" width="3" height="24"/><rect x="0" y="5" width="14" height="3"/>';
           var name = document.createElement('span');
           name.className = 'name';
           name.textContent = c[0];
