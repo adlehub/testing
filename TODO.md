@@ -14,10 +14,9 @@ Tick items off as they're done. Most important first.
 ## 2. Make the home page show what Soultakers is
 
 - [ ] Turn the home page into a short pitch: logo, one or two lines about the game, and an image
-- [ ] Make a Steam "Coming Soon" page, then add a **Wishlist on Steam** button to the home page
 - [ ] Newsletter sign-up (just an email box) so fans hear the news
 - [ ] Screenshots or a trailer, once there's game art (make the repo private first)
-- [ ] Store: if you sell merch, use a store service (Shopify, Fourthwall or Printful). The game, soundtrack and DLC sell on Steam
+- [ ] Store: if you sell merch, use a store service (Shopify, Fourthwall or Printful)
 
 ## 3. Polish
 
@@ -34,10 +33,18 @@ Tick items off as they're done. Most important first.
 
 ## On hold – website accounts
 
-Hidden for now, because Steam will handle player logins. The pages are still in the repo, and everything is still saved in Supabase.
+Hidden for now, because the site is a showcase. The pages are still in the repo, and everything is still saved in Supabase.
 
-- [ ] Decide later: bring accounts back, or use **Sign in through Steam** instead
+- [ ] Decide later whether to bring accounts back
 - [ ] If they come back: show the login on its own Sign in page, put Sign in / Create account back in the nav, and show the "Do you have an account?" choice on Contact again
+
+## Maybe later – Steam
+
+On hold for now. Kept here so the ideas aren't lost.
+
+- [ ] Make a Steam "Coming Soon" page, then add a **Wishlist on Steam** button to the home page
+- [ ] Sell the game, soundtrack and DLC on Steam
+- [ ] **Sign in through Steam** instead of website accounts
 
 ## Done ✅
 
@@ -54,4 +61,4 @@ Hidden for now, because Steam will handle player logins. The pages are still in 
 - [x] Privacy Policy and Terms updated for a site without accounts
 - [x] News page with All, Announcements and Updates tabs
 - [x] Store page ("Coming soon" until items are added)
-- [x] Showcase plan: accounts hidden, home page says "Coming soon to Steam", About page mentions Steam
+- [x] Showcase plan: accounts hidden, home page says "Coming soon"
