@@ -13,7 +13,6 @@
     }
     .news    { --kind: #e8d9a8; }
     .updates { --kind: #8fb3d9; }
-    .store   { --kind: #b06a6a; }
 
     /* Tabs */
     .tabs {
@@ -49,6 +48,7 @@
 
     /* Phones: picture on top, text underneath. */
     @media (max-width: 600px) {
+      .tabs button { padding: 0.7rem 0.7rem; }
       .post { flex-direction: column; }
       .post .pic { flex-basis: auto; width: 100%; }
     }
@@ -64,6 +64,7 @@
       <li><a href="about.html" data-text="About">About</a></li>
       <li><a href="characters.html" data-text="Characters">Characters</a></li>
       <li><a href="news.html" class="active" data-text="News">News</a></li>
+      <li><a href="store.html" data-text="Store">Store</a></li>
       <li><a href="contact.html" data-text="Contact">Contact</a></li>
     </ul>
   </nav>
@@ -73,9 +74,8 @@
 
     <div class="tabs" id="tabs" role="tablist">
       <button type="button" data-tab="all" class="on">All</button>
-      <button type="button" data-tab="news">News</button>
+      <button type="button" data-tab="news">Announcements</button>
       <button type="button" data-tab="updates">Updates</button>
-      <button type="button" data-tab="store">Store</button>
     </div>
 
     <div id="posts"></div>
@@ -92,7 +92,7 @@
       document.getElementById('nav-links').classList.toggle('open');
     });
 
-    // One post per line: [ 'date (YYYY-MM-DD)', 'news', 'updates' or 'store', 'Title', 'Text', 'picture file' ].
+    // One post per line: [ 'date (YYYY-MM-DD)', 'news' (Announcements) or 'updates', 'Title', 'Text', 'picture file' ].
     // Newest posts show first. Leave the picture as '' for none.
     var posts = [
       ['2026-12-16', 'news',    'Welcome to Soultakers', 'This is where you\'ll find announcements about the game.', ''],
@@ -100,12 +100,11 @@
       ['2026-12-01', 'updates', 'Work has started', 'The first pieces of Soultakers are coming together.', '']
     ];
 
-    var labels = { news: 'News', updates: 'Updates', store: 'Store' };
+    var labels = { news: 'Announcement', updates: 'Update' };
     var emptyText = {
       all: 'No posts yet. Check back soon.',
-      news: 'No news yet. Check back soon.',
-      updates: 'No updates yet. Check back soon.',
-      store: 'Nothing in the store yet. Check back soon.'
+      news: 'No announcements yet. Check back soon.',
+      updates: 'No updates yet. Check back soon.'
     };
     var list = document.getElementById('posts');
     var buttons = document.querySelectorAll('#tabs button');
@@ -162,7 +161,7 @@
       });
     }
 
-    // Each tab has its own link, e.g. news.html#store
+    // Each tab has its own link, e.g. news.html#updates
     buttons.forEach(function (b) {
       b.addEventListener('click', function () { history.replaceState(null, '', '#' + b.dataset.tab); show(b.dataset.tab); });
     });

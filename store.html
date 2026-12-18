@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Store | Soultakers</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    main { flex: 1; width: min(94vw, 1000px); margin: 0 auto; padding: 2rem 0 3rem; }
+    h1 {
+      font-family: 'Grave Shade', serif; font-weight: normal;
+      font-size: clamp(2.5rem, 10vw, 4rem); margin: 0 0 0.5rem; text-align: center;
+    }
+    .intro { text-align: center; color: #aaa; margin: 0 0 2rem; }
+
+    /* Items: 3 per row on iPad and computers, 2 on phones. */
+    .items { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+    .item {
+      display: flex; flex-direction: column; overflow: hidden;
+      background: #181818; border: 1px solid #333; border-radius: 10px;
+    }
+    .item .pic {
+      position: relative; aspect-ratio: 1 / 1;
+      background: linear-gradient(160deg, #262626, #161616);
+    }
+    .item .pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .item .new {
+      position: absolute; top: 0.6rem; left: 0.6rem; background: #b06a6a; color: #fff;
+      font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+      border-radius: 4px; padding: 0.15rem 0.45rem;
+    }
+    .item .info { padding: 0.8rem 0.9rem 1rem; display: flex; flex-direction: column; gap: 0.35rem; flex: 1; }
+    .item h2 { margin: 0; font-size: 1.05rem; }
+    .item p { margin: 0; color: #aaa; font-size: 0.9rem; line-height: 1.45; flex: 1; }
+    .item .price { color: #fff; font-weight: 600; }
+    .item .buy {
+      margin-top: 0.4rem; text-align: center; padding: 0.55rem; border-radius: 6px;
+      background: #fff; color: #111; font-weight: 700; text-decoration: none;
+    }
+    .item .soon { margin-top: 0.4rem; text-align: center; color: #777; font-size: 0.85rem; }
+    .empty {
+      text-align: center; color: #888; padding: 3rem 1rem;
+      border: 1px dashed #333; border-radius: 10px;
+    }
+    .empty strong { display: block; color: #ddd; font-size: 1.15rem; margin-bottom: 0.4rem; }
+
+    @media (max-width: 600px) {
+      .items { grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="./" class="nav-brand" title="Home">
+      <img src="stlogo.png" alt="Soultakers home" width="40" height="40">
+    </a>
+    <button id="menu-button" aria-label="Menu">&#9776;</button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="about.html" data-text="About">About</a></li>
+      <li><a href="characters.html" data-text="Characters">Characters</a></li>
+      <li><a href="news.html" data-text="News">News</a></li>
+      <li><a href="store.html" class="active" data-text="Store">Store</a></li>
+      <li><a href="contact.html" data-text="Contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <h1>Store</h1>
+    <p class="intro">Official Soultakers merch.</p>
+
+    <div id="items"></div>
+  </main>
+
+  <footer>
+    <span>&copy; 2026 Soultakers</span>
+    <a href="terms.html">Terms of Service</a>
+    <a href="privacy.html">Privacy Policy</a>
+  </footer>
+
+  <script>
+    document.getElementById('menu-button').addEventListener('click', function () {
+      document.getElementById('nav-links').classList.toggle('open');
+    });
+
+    // One item per line: [ 'date added (YYYY-MM-DD)', 'Name', 'Short text', 'price', 'picture file', 'link to buy' ].
+    // Items added in the last 30 days get a NEW badge. Newest show first.
+    // Leave the picture or link as '' if you don't have one yet.
+    // Example: ['2027-01-10', 'Soultakers T-shirt', 'Black tee with the logo.', '$25', 'tshirt.png', 'https://...'],
+    var items = [
+    ];
+
+    var list = document.getElementById('items');
+
+    if (!items.length) {
+      var none = document.createElement('div');
+      none.className = 'empty';
+      var big = document.createElement('strong');
+      big.textContent = 'Coming soon';
+      none.append(big, 'Nothing in the store yet. Check the News page for announcements.');
+      list.appendChild(none);
+    } else {
+      list.className = 'items';
+      var monthAgo = new Date();
+      monthAgo.setDate(monthAgo.getDate() - 30);
+      items.slice().sort(function (a, b) { return b[0].localeCompare(a[0]); }).forEach(function (it) {
+        var card = document.createElement('article');
+        card.className = 'item';
+        var pic = document.createElement('div');
+        pic.className = 'pic';
+        if (it[4]) {
+          var img = document.createElement('img');
+          img.src = it[4];
+          img.alt = it[1];
+          pic.appendChild(img);
+        }
+        var d = it[0].split('-');
+        if (new Date(d[0], d[1] - 1, d[2]) >= monthAgo) {
+          var badge = document.createElement('span');
+          badge.className = 'new';
+          badge.textContent = 'New';
+          pic.appendChild(badge);
+        }
+        var info = document.createElement('div');
+        info.className = 'info';
+        var name = document.createElement('h2');
+        name.textContent = it[1];
+        var text = document.createElement('p');
+        text.textContent = it[2];
+        var price = document.createElement('span');
+        price.className = 'price';
+        price.textContent = it[3];
+        info.append(name, text, price);
+        if (it[5]) {
+          var buy = document.createElement('a');
+          buy.className = 'buy';
+          buy.href = it[5];
+          buy.target = '_blank';
+          buy.rel = 'noopener';
+          buy.textContent = 'Buy';
+          info.appendChild(buy);
+        } else {
+          var soon = document.createElement('span');
+          soon.className = 'soon';
+          soon.textContent = 'Coming soon';
+          info.appendChild(soon);
+        }
+        card.append(pic, info);
+        list.appendChild(card);
+      });
+    }
+  </script>
+</body>
+</html>

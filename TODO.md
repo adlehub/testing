@@ -52,5 +52,6 @@ Hidden for now, because Steam will handle player logins. The pages are still in 
 - [x] Login form no longer flashes for logged-in players
 - [x] Characters page: Light and Dark, 6 each, with Side, Order and Search filters
 - [x] Privacy Policy and Terms updated for a site without accounts
-- [x] News page with All, News, Updates and Store tabs
+- [x] News page with All, Announcements and Updates tabs
+- [x] Store page ("Coming soon" until items are added)
 - [x] Showcase plan: accounts hidden, home page says "Coming soon to Steam", About page mentions Steam
