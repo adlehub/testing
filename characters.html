@@ -136,6 +136,10 @@
   </footer>
 
   <script>
+    document.getElementById('menu-button').addEventListener('click', function () {
+      document.getElementById('nav-links').classList.toggle('open');
+    });
+
     // ===== Your characters =====
     // One line per character: [ 'Name', 'light' or 'dark', 'picture file' ].
     // Leave the picture as '' for a blank tile. To add a picture, upload the
