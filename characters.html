@@ -48,7 +48,15 @@
     h2 {
       font-family: 'Grave Shade', serif; font-weight: normal; font-size: clamp(2rem, 6vw, 2.6rem);
       margin: 0 0 1rem; padding-bottom: 0.4rem; text-align: center;
-      color: var(--side); border-bottom: 1px solid var(--side);
+      color: var(--side);
+    }
+    /* Headings are crosses: upright for Light, upside down for Dark.
+       The words Light and Dark stay in the page for screen readers. */
+    h2 .cross { display: block; margin: 0 auto; width: 26px; height: 44px; fill: #fff; }
+    .dark h2 .cross { transform: rotate(180deg); }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; overflow: hidden;
+      clip: rect(0 0 0 0); white-space: nowrap;
     }
     .tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
     /* Showing one side only: keep 2 columns, centred, not stretched across the page. */
@@ -124,8 +132,8 @@
     </div>
 
     <div class="sides" id="sides">
-      <section class="light" id="light"><h2>Light</h2><div class="tiles"></div></section>
-      <section class="dark" id="dark"><h2>Dark</h2><div class="tiles"></div></section>
+      <section class="light" id="light"><h2><svg class="cross" viewBox="0 0 26 44" aria-hidden="true"><rect x="10.5" y="0" width="5" height="44"/><rect x="0" y="10" width="26" height="5"/></svg><span class="sr-only">Light</span></h2><div class="tiles"></div></section>
+      <section class="dark" id="dark"><h2><svg class="cross" viewBox="0 0 26 44" aria-hidden="true"><rect x="10.5" y="0" width="5" height="44"/><rect x="0" y="10" width="26" height="5"/></svg><span class="sr-only">Dark</span></h2><div class="tiles"></div></section>
     </div>
   </main>
 
