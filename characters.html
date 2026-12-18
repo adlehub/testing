@@ -50,6 +50,14 @@
       margin: 0 0 1rem; padding-bottom: 0.4rem; text-align: center;
       color: var(--side); border-bottom: 1px solid var(--side);
     }
+    /* Headings are crosses: upright for Light, upside down for Dark.
+       The words Light and Dark stay in the page for screen readers. */
+    h2 .cross { display: block; margin: 0 auto; width: 26px; height: 44px; fill: #fff; }
+    .dark h2 .cross { transform: rotate(180deg); }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; overflow: hidden;
+      clip: rect(0 0 0 0); white-space: nowrap;
+    }
     .tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
     /* Showing one side only: keep 2 columns, centred, not stretched across the page. */
     .sides.one section { width: min(100%, 540px); margin: 0 auto; }
@@ -65,18 +73,19 @@
       width: 100%; padding: 0.6rem 0.7rem; font-weight: 600;
       background: linear-gradient(transparent, rgba(0,0,0,0.75));
     }
-    /* White cross in the corner: upright for Light, upside down for Dark. */
     .tile .tag {
-      position: absolute; top: 0.55rem; left: 0.55rem; width: 14px; height: 24px;
-      fill: #fff; filter: drop-shadow(0 1px 2px rgba(0,0,0,0.8));
+      position: absolute; top: 0.5rem; left: 0.5rem; font-size: 0.65rem; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--side); border: 1px solid var(--side);
+      border-radius: 4px; padding: 0.1rem 0.35rem;
     }
-    .dark .tile .tag { transform: rotate(180deg); }
     .empty { color: #777; text-align: center; padding: 2rem 0; }
 
-    /* Phones: Light and Dark stay side by side, one tile per row on each side. */
+    /* Phones: Light and Dark stay side by side, one tile per row on each side.
+       The LIGHT/DARK tag is hidden (the heading already says it). */
     @media (max-width: 600px) {
       .sides { gap: 0.75rem; }
       .tiles { grid-template-columns: 1fr; }
+      .tile .tag { display: none; }
       .tile .name { font-size: 0.95rem; }
       .sides.one section { width: 100%; }
       .sides.one .tiles { grid-template-columns: 1fr 1fr; }
@@ -123,8 +132,8 @@
     </div>
 
     <div class="sides" id="sides">
-      <section class="light" id="light"><h2>Light</h2><div class="tiles"></div></section>
-      <section class="dark" id="dark"><h2>Dark</h2><div class="tiles"></div></section>
+      <section class="light" id="light"><h2><svg class="cross" viewBox="0 0 26 44" aria-hidden="true"><rect x="10.5" y="0" width="5" height="44"/><rect x="0" y="10" width="26" height="5"/></svg><span class="sr-only">Light</span></h2><div class="tiles"></div></section>
+      <section class="dark" id="dark"><h2><svg class="cross" viewBox="0 0 26 44" aria-hidden="true"><rect x="10.5" y="0" width="5" height="44"/><rect x="0" y="10" width="26" height="5"/></svg><span class="sr-only">Dark</span></h2><div class="tiles"></div></section>
     </div>
   </main>
 
@@ -179,12 +188,9 @@
             img.alt = c[0];
             tile.appendChild(img);
           }
-          // The cross: a tall bar and a short bar near the top.
-          var tag = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-          tag.setAttribute('class', 'tag');
-          tag.setAttribute('viewBox', '0 0 14 24');
-          tag.setAttribute('aria-label', side === 'light' ? 'Light' : 'Dark');
-          tag.innerHTML = '<rect x="5.5" y="0" width="3" height="24"/><rect x="0" y="5" width="14" height="3"/>';
+          var tag = document.createElement('span');
+          tag.className = 'tag';
+          tag.textContent = side;
           var name = document.createElement('span');
           name.className = 'name';
           name.textContent = c[0];
