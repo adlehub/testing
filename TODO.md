@@ -9,7 +9,7 @@ Tick items off as they're done. Most important first.
 - [ ] **About page:** add a creator photo, or remove the photo circle
 - [ ] **Terms of Service:** have a lawyer check the "no warranty" section before launch
 - [ ] **Contact messages:** delete messages older than 12 months (the Privacy Policy promises this)
-- [ ] **Privacy Policy and Terms:** update the host's name when the site moves off GitHub Pages
+- [ ] **Privacy Policy and Terms:** update the host's name when the site moves off GitHub Pages (also the link-preview picture address in every page's <head>)
 
 ## 2. Make the home page show what Soultakers is
 
@@ -61,4 +61,5 @@ On hold for now. Kept here so the ideas aren't lost.
 - [x] Privacy Policy and Terms updated for a site without accounts
 - [x] News page with All, Announcements and Updates tabs
 - [x] Store page ("Coming soon" until items are added)
+- [x] Tab icon, iPhone/iPad home screen icon, and link preview picture
 - [x] Showcase plan: accounts hidden, home page says "Coming soon"
