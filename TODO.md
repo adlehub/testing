@@ -30,6 +30,7 @@ Tick items off as they're done. Most important first.
 - [ ] Choose a web host and buy your own domain name
 - [ ] Move the site to the new host, and update the addresses in Supabase (Site URL and Redirect URLs)
 - [ ] Look into trademarking the name "Soultakers" and the logo
+- [ ] **Languages:** add a language button (e.g. English | Español) once the pages are close to final. Each language gets its own copy of the pages. Start with Spanish and Portuguese (Brazil), then others based on where fans come from. Have real people translate or check the text, especially Terms and Privacy
 
 ## On hold – website accounts
 
